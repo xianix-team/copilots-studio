@@ -1,13 +1,13 @@
 {
   "repo": "xianix-team/ide-expert-agents",
   "url": "https://github.com/xianix-team/ide-expert-agents",
-  "commit": "6b8b137",
-  "date": "2026-11-19",
+  "commit": "01f067f",
+  "date": "2026-11-23",
   "npmPackage": "@99x-ai-dlc/ide-expert-agents-mcp",
   "installer": {
     "path": "scripts/install-skills.sh",
-    "commit": "6b8b1378e72e2b96e81c23f7e190fd7c181f7675",
-    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/6b8b1378e72e2b96e81c23f7e190fd7c181f7675/scripts/install-skills.sh",
+    "commit": "01f067ff017d13ef0d70786b2446fdddf093656f",
+    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/01f067ff017d13ef0d70786b2446fdddf093656f/scripts/install-skills.sh",
     "sha256": "fb290a35aaf761aecbe1922fa36a54c29bdef0dee83baadda1594ddc4cbcc022"
   },
   "disciplines": [
@@ -28,8 +28,8 @@
     },
     {
       "id": "coding-agents-store",
-      "description": "Code quality and targeted improvements — error handling audit, runtime debugging from logs/crashes/requirements, observability implementation (logging/metrics/tracing) with cost guardrails, authentication/authorization implementation mapped to OWASP ASVS / NIST guidance, and behavior-preserving code cleanup for vibe-coded / overgrown codebases",
-      "count": 5
+      "description": "Code quality and targeted improvements — error handling audit, runtime debugging from logs/crashes/requirements, observability implementation (logging/metrics/tracing) with cost guardrails, authentication/authorization implementation mapped to OWASP ASVS / NIST guidance, behavior-preserving code cleanup for vibe-coded / overgrown codebases, and token-efficiency coaching for AI-assisted development (context audit plus an always-on rule for Claude Code, Cursor, and Copilot)",
+      "count": 6
     },
     {
       "id": "qa-agents-store",
@@ -282,6 +282,16 @@
       "humanJudgement": "medium",
       "discipline": "coding-agents-store",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/code-cleanup"
+    },
+    {
+      "name": "token-efficiency-coach",
+      "title": "Token Efficiency Coach",
+      "whenToUse": "When AI-assisted development in a project burns too many tokens — usage limits hit early, high cost, or context filling up in long sessions — in Claude Code, Cursor, or GitHub Copilot. Audits always-on rules and instructions, MCP tool load, skill descriptions, unignored generated files, and noisy commands, ranks fixes by estimated savings, then writes a short always-on token-efficiency rule for each tool and applies the config fixes you approve. Also rewrites a pasted prompt to be cheaper",
+      "description": "Audits how a project is set up for AI-assisted development and cuts wasted tokens in Claude Code, Cursor, and GitHub Copilot — always-on rules and instructions, MCP tool load, skill descriptions, unignored generated files, noisy commands, and session habits — then writes a short always-on token-efficiency rule for each tool and applies approved config fixes. Also rewrites a pasted prompt to be cheaper. Writes only the report, the rule files, and changes approved at the checkpoint. Use when asked to \"reduce token usage\", \"optimize AI costs\", \"why is my context so full\", \"make my prompts cheaper\", \"set up a token-saving rule\", or when AI sessions hit context limits or usage caps quickly.",
+      "autonomy": "medium",
+      "humanJudgement": "medium",
+      "discipline": "coding-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/token-efficiency-coach"
     },
     {
       "name": "owasp-security-scanner",
