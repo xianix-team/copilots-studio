@@ -1,13 +1,13 @@
 {
   "repo": "xianix-team/ide-expert-agents",
   "url": "https://github.com/xianix-team/ide-expert-agents",
-  "commit": "01f067f",
-  "date": "2026-11-23",
+  "commit": "a0b5042",
+  "date": "2026-11-26",
   "npmPackage": "@99x-ai-dlc/ide-expert-agents-mcp",
   "installer": {
     "path": "scripts/install-skills.sh",
-    "commit": "01f067ff017d13ef0d70786b2446fdddf093656f",
-    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/01f067ff017d13ef0d70786b2446fdddf093656f/scripts/install-skills.sh",
+    "commit": "a0b5042b5fec1fe037fefeaee60deef3f26700a1",
+    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/a0b5042b5fec1fe037fefeaee60deef3f26700a1/scripts/install-skills.sh",
     "sha256": "fb290a35aaf761aecbe1922fa36a54c29bdef0dee83baadda1594ddc4cbcc022"
   },
   "disciplines": [
@@ -53,13 +53,13 @@
     },
     {
       "id": "compliance-agents-store",
-      "description": "AI compliance, data protection, and governance — EU AI Act controls review with ISO 42001 and NIST AI RMF mapping, and GDPR controls review (personal-data inventory, data-subject rights, LLM data flows, transfers) with ISO 27701 and NIST Privacy Framework mapping",
-      "count": 2
+      "description": "AI compliance, data protection, governance, and product policy documents — EU AI Act controls review with ISO 42001 and NIST AI RMF mapping, GDPR controls review (personal-data inventory, data-subject rights, LLM data flows, transfers) with ISO 27701 and NIST Privacy Framework mapping, and identifying which policies and agreements a product needs, drafting them for lawyers to complete, and reviewing submitted ones (privacy policy, EULA, SLA, support agreement, DPA) against the product, for Norway, the EU, and the EEA",
+      "count": 3
     },
     {
       "id": "delivery-agents-store",
-      "description": "Delivery management — DORA-inspired commitment health reporting, and parallel-execution planning (dependency mapping + wave scheduling), adapted for AI-led development",
-      "count": 2
+      "description": "Delivery management — DORA-inspired commitment health reporting, parallel-execution planning (dependency mapping + wave scheduling), and team skill planning and training (which skills in this library to use for a delivery intent, and how), adapted for AI-led development",
+      "count": 3
     },
     {
       "id": "feature-agents-store",
@@ -654,6 +654,16 @@
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/gdpr-controls-reviewer"
     },
     {
+      "name": "policy-and-agreement-advisor",
+      "title": "Policy and Agreement Advisor",
+      "whenToUse": "When an engineer needs to know which policies and agreements a particular product needs (privacy policy, cookie policy, terms, EULA, SLA, support agreement, DPA, AI notice and others), to draft them for lawyers to complete and approve, or to review submitted documents against what the product and team really do. Identify mode gives each document's reason, parties, approver, timing, and the facts and product features engineering must supply. Draft mode writes working drafts from product facts and agreed commitments, showing which were read in the product and which were reported, with numbered questions where a decision or a legal position is needed, and a note under every heading on why it matters and is considered. Review mode reports untrue statements, missing disclosures, promises that can't be kept, inconsistencies, and product work needed, with comments to send back, and re-reviews new versions. For Norway, the EU, and the EEA. Recommends other skills the product's facts call for, such as gdpr-controls-reviewer for personal data and eu-ai-act-controls-reviewer for AI features. Never gives legal advice or writes legal clauses: lawyers, usually the customer's, do that and approve every document",
+      "description": "Helps an engineer determine and draft the policies and agreements a software product needs, such as privacy and cookie policies, terms, EULA, SLA, support agreement, DPA, and AI notice, for lawyers to complete and approve. Identify works out which documents the product needs and why. Draft writes working drafts from product facts, with marked questions where a decision or legal position is needed. Review checks submitted documents against the real product for untrue statements, gaps, and promises that can't be kept. Recommends other skills that help, such as gdpr-controls-reviewer or eu-ai-act-controls-reviewer. For Norway, the EU, and the EEA. Never gives legal advice, writes liability or other legal clauses, or edits submitted documents. Use when asked \"which policies does our product need\", \"draft our privacy policy / EULA / SLA\", \"review this policy or agreement\", or \"can we commit to this SLA\". Not for a GDPR gap analysis or an AI Act review.",
+      "autonomy": "medium",
+      "humanJudgement": "high",
+      "discipline": "compliance-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/policy-and-agreement-advisor"
+    },
+    {
       "name": "delivery-commitment-health-report",
       "title": "Delivery Commitment Health Report",
       "whenToUse": "At a sprint/bolt boundary, or whenever a delivery manager or customer wants a data-backed delivery snapshot — produces a DORA-inspired report (deployment/merge frequency, decomposed lead time, change failure rate, MTTR, commitment reliability) adapted for AI-led development, where AI-generation time and human-review time are tracked separately. Read-only",
@@ -672,6 +682,16 @@
       "humanJudgement": "medium",
       "discipline": "delivery-agents-store",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/delivery-agents-store/planning-helper-agent"
+    },
+    {
+      "name": "team-planner-and-trainer",
+      "title": "Team Planner and Trainer",
+      "whenToUse": "When a product owner or delivery lead wants a team to get better results from this skill library — describe the delivery intent (what to build, for whom, by when, with which team) and get a small starter set plus a phased skill plan with owners, inputs, prerequisites, human decisions, gaps, and success measures, and a role-by-role training guide with exercises on the team's own backlog. Coach mode then walks an engineer through their part on a real task. Never runs other skills. For breaking work into parallel tasks use planning-helper-agent; for AI-DLC framework induction use new-engineer-induction",
+      "description": "Plans which skills in this library a delivery team should use and trains the team to use them. The product owner describes the delivery intent (what to build, for whom, by when, with which team). The agent recommends a small starter set and a phased skill plan with owners, inputs, and human checks, then writes a role-by-role training guide with exercises on the team's own backlog. Coach mode walks one engineer through their part. Writes only the plan and the guide, after approval; never runs other skills or edits code. Use when asked \"which skills should my team use\", \"plan how the team will use these agents\", \"train my team on the skill library\", \"create a skill adoption plan\", or \"coach me on my part of the skill plan\". Not for task dependency planning (planning-helper-agent) or AI-DLC framework induction (new-engineer-induction).",
+      "autonomy": "medium",
+      "humanJudgement": "medium",
+      "discipline": "delivery-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/delivery-agents-store/team-planner-and-trainer"
     },
     {
       "name": "user-intent-extractor",
