@@ -235,7 +235,25 @@ function syncDeliveryFramework(dir) {
       }),
   }));
 
-  return { ...meta, skills, agents, phases };
+  // The npx installer: its package name and the profiles it accepts (each profile copies a set of agent folders).
+  let installer = null;
+  const binPath = "npm/bin/idf-installer.js";
+  if (existsSync(join(dir, "npm/package.json")) && existsSync(join(dir, binPath))) {
+    const npmPkg = JSON.parse(read(dir, "npm/package.json"));
+    const block = read(dir, binPath).match(/const PROFILES = \{([\s\S]*?)\n\};/);
+    const profiles = block
+      ? [...block[1].matchAll(/^\s*['"]?([\w-]+)['"]?\s*:\s*\[([^\]]*)\]/gm)].map((m) => ({
+          name: m[1],
+          folders: [...m[2].matchAll(/['"]([\w-]+)['"]/g)].map((f) => f[1]),
+        }))
+      : [];
+    if (profiles.length === 0) console.warn(`  ! Could not read PROFILES from ${binPath}; the site won't show npx commands`);
+    else installer = { package: npmPkg.name, profiles };
+  } else {
+    console.warn("  ! No npx installer found in ai-dlc-base (npm/); the site will fall back to copying folders by hand");
+  }
+
+  return { ...meta, installer, skills, agents, phases };
 }
 
 function titleCase(upper) {

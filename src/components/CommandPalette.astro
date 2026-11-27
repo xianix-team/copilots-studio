@@ -1,5 +1,5 @@
 ---
-import { searchIndex, totals } from "../lib/catalog";
+import { framework, searchIndex, totals } from "../lib/catalog";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const items = searchIndex(base);
@@ -16,7 +16,8 @@ const suggestions = [
   "Get ready for a release",
   "Onboard onto an unfamiliar codebase",
 ];
-const payload = JSON.stringify({ items, tools });
+const skillsInstall = framework.installer ? `npx ${framework.installer.package} skills` : null;
+const payload = JSON.stringify({ items, tools, skillsInstall });
 ---
 
 <section class="palette" aria-labelledby="palette-label">
@@ -84,7 +85,11 @@ const payload = JSON.stringify({ items, tools });
   type Tool = { id: string; name: string; template: string };
 
   const root = document.querySelector<HTMLElement>(".palette")!;
-  const { items, tools } = JSON.parse(root.querySelector("#palette-data")!.textContent!) as { items: Item[]; tools: Tool[] };
+  const { items, tools, skillsInstall } = JSON.parse(root.querySelector("#palette-data")!.textContent!) as {
+    items: Item[];
+    tools: Tool[];
+    skillsInstall: string | null;
+  };
   const input = root.querySelector<HTMLInputElement>("#palette-input")!;
   const list = root.querySelector<HTMLOListElement>("#palette-results")!;
   const status = root.querySelector<HTMLParagraphElement>("#palette-status")!;
@@ -184,7 +189,11 @@ const payload = JSON.stringify({ items, tools });
 
   const hintFor = (item: Item) => {
     if (item.library === "framework")
-      return item.how ? "Copy the skill into your repo, then say" : "Runs inside the full framework";
+      return !item.how
+        ? "Runs inside the full framework"
+        : skillsInstall
+          ? `Run ${skillsInstall} in your project, then say`
+          : "Copy the skill into your repo, then say";
     if (tool === "cursor") return "In agent mode, type / and pick";
     return "Type";
   };

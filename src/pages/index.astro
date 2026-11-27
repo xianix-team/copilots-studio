@@ -154,7 +154,16 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
           <p class="lib framework">Intent Delivery Framework</p>
           <h3>Bring the framework to your team</h3>
           <ol class="steps">
-            <li>Copy <code>process-onboarding-agent/</code> from the repository into your project root.</li>
+            {
+              framework.installer ? (
+                <li>
+                  In your project folder, run:
+                  <pre class="snippet"><code>npx {framework.installer.package} onboarding</code></pre>
+                </li>
+              ) : (
+                <li>Copy <code>process-onboarding-agent/</code> from the repository into your project root.</li>
+              )
+            }
             <li>
               Open your AI assistant in the project and say:
               <pre class="snippet"><code>Read process-onboarding-agent/onboard.md and follow the instructions inside it.</code></pre>

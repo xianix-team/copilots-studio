@@ -40,9 +40,11 @@ IDE_EXPERT_AGENTS_PATH=../ide-expert-agents AI_DLC_BASE_PATH=../ai-dlc-base npm 
 What the sync reads:
 
 - **ide-expert-agents**: `catalog.json` for titles, "when to use" text and disciplines, plus each agent's `agent.md` or `SKILL.md` frontmatter for its description and its `autonomy` and `human-judgement` ratings (high, medium or low; defined in that repo's CONTRIBUTING.md).
-- **ai-dlc-base**: `repository-agents/process-skills-agent/skills-guide.md` for skills, the README's Agent Suite table, and `readme-content/incremental-adoption.md` for the adoption phases.
+- **ai-dlc-base**: `repository-agents/process-skills-agent/skills-guide.md` for skills, the README's Agent Suite table, `readme-content/incremental-adoption.md` for the adoption phases, and the npx installer's package name and profiles from `npm/package.json` and `npm/bin/idf-installer.js`.
 
 The script stops with an error if a source file has moved or changed format, so a broken sync never overwrites good data.
+
+The Delivery Framework page's "Get started" shows `npx @99x-ai-dlc/idf-installer <profile>` for each entry point. The entry points, and the sentence to say after each one, are written in `src/pages/delivery-framework.astro`; the build fails if one names a profile the installer doesn't have.
 
 Hand-written content lives in `src/lib/catalog.ts`: discipline display names and blurbs, and which agents and skills appear at each stage of the delivery loop. The build fails if the loop names an agent or skill that no longer exists.
 

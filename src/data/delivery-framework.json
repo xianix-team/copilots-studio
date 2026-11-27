@@ -3,6 +3,45 @@
   "url": "https://github.com/xianix-team/ai-dlc-base",
   "commit": "ded7dd7",
   "date": "2026-11-27",
+  "installer": {
+    "package": "@99x-ai-dlc/idf-installer",
+    "profiles": [
+      {
+        "name": "onboarding",
+        "folders": [
+          "process-onboarding-agent",
+          "process-estimation-agent"
+        ]
+      },
+      {
+        "name": "diagnostic",
+        "folders": [
+          "process-diagnostic-agent"
+        ]
+      },
+      {
+        "name": "migration",
+        "folders": [
+          "process-migration-agent",
+          "process-onboarding-agent",
+          "process-diagnostic-agent"
+        ]
+      },
+      {
+        "name": "skills",
+        "folders": [
+          "process-skills-agent",
+          "process-onboarding-agent"
+        ]
+      },
+      {
+        "name": "estimation",
+        "folders": [
+          "process-estimation-agent"
+        ]
+      }
+    ]
+  },
   "skills": [
     {
       "name": "product-engineering-essentials",

@@ -43,38 +43,52 @@ const forces = {
   ],
 };
 
+// Each entry point: an installer profile that copies the agent folders it needs, then one sentence to the assistant.
 const entryPoints = [
   {
     id: "onboard",
+    profile: "onboarding",
     title: "Onboard a project",
     when: "Install the full framework. Works for new projects through an interview, and for mature ones through codebase archaeology.",
-    copy: ["process-onboarding-agent/"],
     say: "Read process-onboarding-agent/onboard.md and follow the instructions inside it.",
     then: "Review the completion report, close the session, and from the next session say “Run a mob elaboration for [first intent name]”.",
   },
   {
     id: "diagnose",
+    profile: "diagnostic",
     title: "Run a diagnostic review",
-    when: "Audit how a team delivers today against AI-DLC principles. No installation needed.",
-    copy: ["process-diagnostic-agent/"],
+    when: "Audit how a team delivers today against AI-DLC principles. Works on any project, with no framework installed.",
     say: "Read process-diagnostic-agent/role-play.md and follow the instructions inside it.",
   },
   {
     id: "skills",
+    profile: "skills",
     title: "Add skills to your own process",
     when: "Pick individual skills for a bespoke delivery process without installing the whole framework.",
-    copy: ["process-skills-agent/", "process-onboarding-agent/"],
     say: "Read process-skills-agent/onboard.md and follow the instructions inside it.",
   },
   {
     id: "estimate",
+    profile: "estimation",
     title: "Produce an estimate",
-    when: "Mode 1 gives a ballpark range from draft requirements. Mode 2 gives bolt-level estimates once elaboration is done.",
-    copy: ["process-estimation-agent/"],
+    when: "Mode 1 gives a ballpark from draft requirements, run from any working folder. Mode 2 gives bolt-level estimates once elaboration is done.",
     say: "Read process-estimation-agent/estimate.md and follow the instructions inside it.",
   },
-];
----
+  {
+    id: "migrate",
+    profile: "migration",
+    title: "Migrate from the old ai-dlc/ structure",
+    when: "Move a project that used the earlier ai-dlc/ layout onto the current framework.",
+    say: "Read process-migration-agent/migrate.md and follow the instructions inside it.",
+  },
+].map((e) => {
+  const profile = framework.installer?.profiles.find((p) => p.name === e.profile);
+  // Fail the build rather than show a command the installer would reject.
+  if (framework.installer && !profile) throw new Error(`Get started: installer has no "${e.profile}" profile`);
+  return { ...e, folders: profile?.folders ?? [], command: framework.installer ? `npx ${framework.installer.package} ${e.profile}` : null };
+});
+const installerPackage = framework.installer?.package;
+------
 
 <Base
   title="Intent Delivery Framework"
@@ -196,8 +210,16 @@ const entryPoints = [
         <div class="section-head">
           <h2 id="skills-title">Skills</h2>
           <p class="lede">
-            {totals.frameworkSkills} skills, many of which work without the rest of the framework. Copy a skill into your repository
-            and ask your assistant to run it.
+            {totals.frameworkSkills} skills, many of which work without the rest of the framework.{" "}
+            {
+              installerPackage ? (
+                <>
+                  <code>npx {installerPackage} skills</code> copies them all into your project, then ask your assistant to run one.
+                </>
+              ) : (
+                <>Copy a skill into your repository and ask your assistant to run it.</>
+              )
+            }
           </p>
         </div>
         <fieldset class="segmented" aria-describedby="class-hint">
@@ -299,8 +321,20 @@ const entryPoints = [
       <div class="section-head">
         <h2 id="start-title">Get started</h2>
         <p class="lede">
-          Each entry point is a folder you copy from <code>repository-agents/</code> into your project, and one sentence you say to
-          your assistant. The content is the same for Claude Code, Cursor and GitHub Copilot.
+          {
+            installerPackage ? (
+              <>
+                Every entry point takes two steps: one <code>npx</code> command in your project folder copies the agent folders it
+                needs, then you say one sentence to your assistant. No cloning, and it’s the same for Claude Code, Cursor and GitHub
+                Copilot.
+              </>
+            ) : (
+              <>
+                Each entry point is a folder you copy from <code>repository-agents/</code> into your project, and one sentence you say
+                to your assistant. The content is the same for Claude Code, Cursor and GitHub Copilot.
+              </>
+            )
+          }
         </p>
       </div>
       <div class="entries">
@@ -309,27 +343,87 @@ const entryPoints = [
             <article class:list={["entry-point", { primary: i === 0 }]} id={`start-${e.id}`}>
               <h3>{e.title}</h3>
               <p class="muted">{e.when}</p>
-              <p class="copy-line">
-                Copy{" "}
-                {e.copy.map((c, j) => (
-                  <>
-                    {j > 0 && " and "}
-                    <code>{c}</code>
-                  </>
-                ))}{" "}
-                into your project, then say:
-              </p>
-              <div class="say">
-                <pre class="snippet"><code id={`say-${e.id}`}>{e.say}</code></pre>
-                <button type="button" class="copy-button" data-copy data-copy-from={`say-${e.id}`}>
-                  Copy
-                </button>
-              </div>
+              <ol class="entry-steps">
+                <li>
+                  {e.command ? (
+                    <>
+                      <p>In your project folder, run:</p>
+                      <div class="say">
+                        <pre class="snippet"><code id={`cmd-${e.id}`}>{e.command}</code></pre>
+                        <button type="button" class="copy-button" data-copy data-copy-from={`cmd-${e.id}`}>
+                          Copy
+                        </button>
+                      </div>
+                      <p class="folders">
+                        Copies{" "}
+                        {e.folders.map((f, j) => (
+                          <>
+                            {j > 0 && (j === e.folders.length - 1 ? " and " : ", ")}
+                            <code>{f}/</code>
+                          </>
+                        ))}
+                      </p>
+                    </>
+                  ) : (
+                    <p>
+                      Copy{" "}
+                      {e.folders.length ? e.folders.map((f) => <code>{f}/</code>) : <code>repository-agents/</code>} from the
+                      repository into your project.
+                    </p>
+                  )}
+                </li>
+                <li>
+                  <p>Open your AI assistant in the project and say:</p>
+                  <div class="say">
+                    <pre class="snippet"><code id={`say-${e.id}`}>{e.say}</code></pre>
+                    <button type="button" class="copy-button" data-copy data-copy-from={`say-${e.id}`}>
+                      Copy
+                    </button>
+                  </div>
+                </li>
+              </ol>
               {e.then && <p class="muted">{e.then}</p>}
             </article>
           ))
         }
       </div>
+      {
+        installerPackage && (
+          <div class="installer-notes">
+            <h3>About the installer</h3>
+            <dl>
+              <div>
+                <dt>Needs</dt>
+                <dd>Node 16.7 or later, for <code>npx</code>. Your project doesn’t have to use Node.</dd>
+              </div>
+              <div>
+                <dt>Another folder</dt>
+                <dd>
+                  Add <code class="nowrap">--dest ./my-project</code> to copy somewhere other than the current folder.
+                </dd>
+              </div>
+              <div>
+                <dt>Already installed</dt>
+                <dd>
+                  It won’t overwrite an agent folder that’s already there. Add <code class="nowrap">--force</code> to replace it.
+                </dd>
+              </div>
+              <div>
+                <dt>Pin a version</dt>
+                <dd>
+                  <code>npx {installerPackage}@&lt;version&gt; onboarding</code> keeps the whole team on the same release.
+                </dd>
+              </div>
+              <div>
+                <dt>See the profiles</dt>
+                <dd>
+                  <code class="nowrap">npx {installerPackage} --list</code>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        )
+      }
       <p class="more">
         All guides live in the repository: <a href={framework.url}>{framework.repo}</a>.
       </p>
@@ -740,7 +834,7 @@ const entryPoints = [
 
   .entries {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(1.25rem, 3vw, 2rem);
   }
 
@@ -764,24 +858,20 @@ const entryPoints = [
   .entry-point.primary {
     grid-column: 1 / -1;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
     gap: 0.85rem clamp(1.5rem, 4vw, 3rem);
     border-color: color-mix(in srgb, var(--framework-fill) 60%, var(--rule));
     border-top: 6px solid var(--framework-fill);
   }
 
-  .entry-point.primary > :not(.say, .copy-line) {
+  .entry-point.primary > :not(.entry-steps) {
     grid-column: 1;
   }
 
-  .entry-point.primary > .copy-line {
+  .entry-point.primary > .entry-steps {
     grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-  }
-
-  .entry-point.primary > .say {
-    grid-column: 2;
-    grid-row: 2 / span 2;
+    grid-row: 1 / span 3;
+    margin-top: 0;
   }
 
   @media (max-width: 52rem) {
@@ -806,8 +896,64 @@ const entryPoints = [
     color: var(--muted);
   }
 
-  .copy-line {
+  .entry-steps {
+    display: grid;
+    gap: 1rem;
+    margin: 0.25rem 0 0;
+    padding-left: 1.4rem;
     font-size: 0.9375rem;
+  }
+
+  .entry-steps li {
+    padding-left: 0.3rem;
+  }
+
+  .entry-steps li > * + * {
+    margin-top: 0.5rem;
+  }
+
+  .entry-steps li::marker {
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--framework);
+  }
+
+  .folders {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .installer-notes {
+    margin-top: clamp(2rem, 5vw, 3rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .installer-notes h3 {
+    font-size: var(--step-1);
+    margin-bottom: 1rem;
+  }
+
+  .installer-notes dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .installer-notes dt {
+    font-weight: 600;
+    color: var(--pine);
+  }
+
+  .installer-notes dd {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+  }
+
+  .installer-notes .nowrap {
+    white-space: nowrap;
   }
 
   .say {
