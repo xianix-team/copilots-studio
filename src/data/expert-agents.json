@@ -1,13 +1,13 @@
 {
   "repo": "xianix-team/ide-expert-agents",
   "url": "https://github.com/xianix-team/ide-expert-agents",
-  "commit": "a0b5042",
-  "date": "2026-11-26",
+  "commit": "3ea3a5e",
+  "date": "2026-12-09",
   "npmPackage": "@99x-ai-dlc/ide-expert-agents-mcp",
   "installer": {
     "path": "scripts/install-skills.sh",
-    "commit": "a0b5042b5fec1fe037fefeaee60deef3f26700a1",
-    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/a0b5042b5fec1fe037fefeaee60deef3f26700a1/scripts/install-skills.sh",
+    "commit": "3ea3a5e7e0539053d1c95f75814d2baa9947b5f1",
+    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/3ea3a5e7e0539053d1c95f75814d2baa9947b5f1/scripts/install-skills.sh",
     "sha256": "fb290a35aaf761aecbe1922fa36a54c29bdef0dee83baadda1594ddc4cbcc022"
   },
   "disciplines": [
@@ -53,8 +53,8 @@
     },
     {
       "id": "compliance-agents-store",
-      "description": "AI compliance, data protection, governance, and product policy documents — EU AI Act controls review with ISO 42001 and NIST AI RMF mapping, GDPR controls review (personal-data inventory, data-subject rights, LLM data flows, transfers) with ISO 27701 and NIST Privacy Framework mapping, and identifying which policies and agreements a product needs, drafting them for lawyers to complete, and reviewing submitted ones (privacy policy, EULA, SLA, support agreement, DPA) against the product, for Norway, the EU, and the EEA",
-      "count": 3
+      "description": "AI compliance, information security, data protection, governance, and product policy documents — EU AI Act controls review with ISO 42001 and NIST AI RMF mapping, GDPR controls review (personal-data inventory, data-subject rights, LLM data flows, transfers) with ISO 27701 and NIST Privacy Framework mapping, an ISO 27001 product asset inventory with P1–P4 tiering, SDLC security checklist and threat model in an Excel workbook, and identifying which policies and agreements a product needs, drafting them for lawyers to complete, and reviewing submitted ones (privacy policy, EULA, SLA, support agreement, DPA) against the product, for Norway, the EU, and the EEA",
+      "count": 4
     },
     {
       "id": "delivery-agents-store",
@@ -662,6 +662,16 @@
       "humanJudgement": "high",
       "discipline": "compliance-agents-store",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/policy-and-agreement-advisor"
+    },
+    {
+      "name": "product-asset-threat-model",
+      "title": "Product Asset Register and Threat Model",
+      "whenToUse": "When a product team needs its ISO 27001 information-asset inventory and threat model. Lists everything the product owns, uses or can reach, rates confidentiality, integrity and availability, and calculates a P1–P4 tier; answers the SDLC security checklist from evidence; and threat-models the P3 and P4 assets with STRIDE, the OWASP Top 10 for LLM Applications and compliance threats, scored likelihood × impact and mapped to ISO 27001:2022 Annex A. Every entry traces to evidence or becomes an open question. Writes one Excel workbook from the bundled Product Security Checklist template to a private folder. Read-only on the product. A draft for the security owner, not a certification, audit or penetration test",
+      "description": "Builds a product's ISO 27001 information-asset inventory with P1 to P4 tiers, answers the SDLC security checklist from evidence, and adds a threat model (STRIDE, OWASP Top 10 for LLM Applications, compliance threats, scored likelihood x impact and mapped to ISO 27001:2022 Annex A) in one Excel workbook built from the bundled Product Security Checklist template. Read-only on the product. Writes only the workbook and its spec file to a private folder the user confirms. A draft for the security owner to review, not a certification, audit, penetration test, or risk acceptance. Use when asked to \"list our information assets for ISO 27001\", \"build an asset register\", \"tier our assets\", \"fill the product security checklist\", or \"threat model this product\". For a GDPR gap analysis use gdpr-controls-reviewer, and for EU AI Act controls use eu-ai-act-controls-reviewer.",
+      "autonomy": "medium",
+      "humanJudgement": "high",
+      "discipline": "compliance-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/product-asset-threat-model"
     },
     {
       "name": "delivery-commitment-health-report",
