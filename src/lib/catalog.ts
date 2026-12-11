@@ -13,13 +13,16 @@ export const DISCIPLINES: Record<string, { name: string; blurb: string }> = {
   "ux-agents-store": { name: "UX and design", blurb: "Personas, journeys, concepts, prototypes and audits" },
   "architect-agents-store": { name: "Architecture", blurb: "Design, review and deployment fitness" },
   "coding-agents-store": { name: "Coding", blurb: "Auth, observability, debugging and code health" },
+  "mobile-agents-store": { name: "Mobile", blurb: "React Native compliance, security, performance and upgrades" },
   "qa-agents-store": { name: "Quality assurance", blurb: "Security scans, test design and accessibility" },
+  "seo-geo-agents-store": { name: "SEO and GEO", blurb: "Search and AI-answer readiness, audits and fixes" },
   "devops-agents-store": { name: "DevOps", blurb: "Infrastructure-as-code from your codebase" },
   "compliance-agents-store": { name: "Compliance and privacy", blurb: "EU AI Act and GDPR reviews" },
   "data-platform-agents-store": { name: "Data platforms", blurb: "Audit, evolve and validate a data platform" },
   "idf-agents-store": { name: "Delivery process", blurb: "Design sessions, risk, UAT and process health" },
   "delivery-agents-store": { name: "Delivery management", blurb: "Delivery health and parallel planning" },
   "feature-agents-store": { name: "Feature builders", blurb: "Build specific product features end to end" },
+  "skill-engineering-agents-store": { name: "Skill engineering", blurb: "Inspect and localize AI skills before you install them" },
 };
 
 export const disciplines = Object.keys(DISCIPLINES)
@@ -28,12 +31,16 @@ export const disciplines = Object.keys(DISCIPLINES)
     return found ? { ...found, ...DISCIPLINES[id] } : null;
   })
   .filter((d): d is NonNullable<typeof d> => d !== null)
-  // Stores that appear in the repo after this list was written still show, under their folder name.
-  .concat(
-    expert.disciplines
-      .filter((d) => !DISCIPLINES[d.id])
-      .map((d) => ({ ...d, name: d.id.replace(/-agents-store$/, "").replace(/-/g, " "), blurb: "" })),
-  );
+  // Stores added to the repo after this list was written still show, named in the same sentence case:
+  // from the start of the store's own description ("Mobile app development — …"), else from its folder name.
+  .concat(expert.disciplines.filter((d) => !DISCIPLINES[d.id]).map((d) => ({ ...d, name: fallbackName(d), blurb: "" })));
+
+function fallbackName(d: { id: string; description: string }) {
+  const lead = d.description.split(/\s+[—–-]\s+/)[0].replace(/\s*\([^)]*\)/g, "").trim();
+  if (lead && lead.length <= 32 && lead !== d.description) return lead;
+  const words = d.id.replace(/-agents-store$/, "").split("-");
+  return words.map((w, i) => (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w)).join(" ");
+}
 
 export const disciplineName = (id: string) => disciplines.find((d) => d.id === id)?.name ?? id;
 
