@@ -13,6 +13,7 @@ The site features 99x's two AI copilot libraries for product engineering teams:
 |---|---|
 | `/` | A search box that matches a task to agents and skills from both libraries, how the libraries fit the delivery loop, and how to start |
 | `/expert-agents/` | Every agent with its autonomy and human-judgement ratings, a map of agents by those two ratings, search and filters, the command for your tool, setup snippets, and a skill cart that downloads an install script |
+| `/whats-new/` | The skills added in the latest release of ide-expert-agents: what each does, when to use it, its ratings and how to try it, plus an announcement to copy into an email or Teams post |
 | `/delivery-framework/` | The delivery loop, agent suite, founding objective, every skill by classification, incremental adoption and entry points |
 
 ## Develop
@@ -47,6 +48,30 @@ The script stops with an error if a source file has moved or changed format, so 
 The Delivery Framework page's "Get started" shows `npx @99x-ai-dlc/idf-installer <profile>` for each entry point. The entry points, and the sentence to say after each one, are written in `src/pages/delivery-framework.astro`; the build fails if one names a profile the installer doesn't have.
 
 Hand-written content lives in `src/lib/catalog.ts`: discipline display names and blurbs, and which agents and skills appear at each stage of the delivery loop. The build fails if the loop names an agent or skill that no longer exists.
+
+## What's new
+
+`/whats-new/` shows newly added skills from ide-expert-agents' `main`, with what each does, when to use it, its ratings and how to try it, plus an announcement to copy into an email or Teams post. Pull requests are merged into `main`, so each merged pull request counts as one release.
+
+**Choose the date** in `whats-new.config.json`:
+
+```json
+{ "since": "2026-12-09" }
+```
+
+- With a date, the page shows every skill added on or after it, grouped by discipline, and lists the pull requests they came from.
+- With `"since": null`, it shows only the latest release that added skills. A later commit that adds none, like a docs fix, doesn't empty the page.
+- For a one-off, `WHATS_NEW_SINCE=2026-12-09 npm run sync` overrides the file for that sync only.
+
+The date is applied when you run `npm run sync`, which records the result under `whatsNew` in `src/data/expert-agents.json` and prints it, for example `What's new (since 2026-12-09): 17 skills from #68, #58, #63, #54, #65, #66`. A date in the wrong format stops the sync with an error.
+
+The sync reads the repo's history for this, so it clones ide-expert-agents without file contents for older commits (`--filter=blob:none`). If you point `IDE_EXPERT_AGENTS_PATH` at a local clone, it must not be shallow; the sync warns if it is.
+
+Each skill's text comes from its `description` and its "when to use" in `catalog.json`, summarised by `src/lib/explain.ts`: one sentence on what it is, one on when to use it (dropped if it only repeats the first), the rest of the description, and the quoted phrases after "Use when asked to" as "Things you can ask". With more than five skills, the announcement keeps one line per skill.
+
+Those skills also get a "New" badge in the catalog, and the home page links to the page.
+
+To announce: set the date, sync, commit and push, wait for the deploy, then open the page and use **Copy announcement**.
 
 ## Skill cart
 

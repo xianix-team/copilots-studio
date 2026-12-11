@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import CommandPalette from "../components/CommandPalette.astro";
 import DeliveryLoop from "../components/DeliveryLoop.astro";
-import { disciplines, expert, framework, totals } from "../lib/catalog";
+import { disciplines, expert, formatDate, framework, listOf, totals, whatsNew } from "../lib/catalog";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 ---
@@ -20,6 +20,19 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
           Framework sets how your team and its AI work together. Both run in Claude Code, Cursor and GitHub Copilot.
         </p>
       </div>
+      {
+        whatsNew && whatsNew.agents.length > 0 && (
+          <a class="news" href={`${base}whats-new/`}>
+            <span class="news-tag">New</span>
+            <span>
+              {whatsNew.agents.length <= 3
+                ? `${listOf(whatsNew.agents.map((a) => a.title))}, added ${formatDate(whatsNew.newest!)}.`
+                : `${whatsNew.agents.length} new skills ${whatsNew.since ? `since ${formatDate(whatsNew.since)}` : `added ${formatDate(whatsNew.newest!)}`}.`}{" "}
+              See what’s new
+            </span>
+          </a>
+        )
+      }
       <CommandPalette />
     </div>
   </section>
@@ -205,6 +218,34 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     .hero-copy {
       grid-template-columns: 1fr;
     }
+  }
+
+  .news {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-self: start;
+    margin-bottom: -1rem;
+    padding: 0.4rem 1rem 0.4rem 0.4rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    color: var(--pine);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .news:hover {
+    border-color: var(--agents);
+  }
+
+  .news-tag {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--agents);
+    color: var(--surface);
+    font-weight: 600;
+    font-size: var(--step--1);
   }
 
   .libraries {

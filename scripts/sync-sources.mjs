@@ -19,6 +19,7 @@ const SOURCES = {
   ideExpertAgents: {
     repo: "xianix-team/ide-expert-agents",
     env: "IDE_EXPERT_AGENTS_PATH",
+    history: true, // "What's new" reads the commit history to find the latest release
   },
   aiDlcBase: {
     repo: "xianix-team/ai-dlc-base",
@@ -33,17 +34,21 @@ function git(cwd, ...args) {
   return execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
 }
 
-function checkout({ repo, env }) {
+function checkout({ repo, env, history = false }) {
   const local = process.env[env];
   if (local) {
     if (!existsSync(local)) throw new Error(`${env} points to ${local}, which does not exist`);
     console.log(`Using local clone of ${repo} at ${local}`);
+    if (history && git(local, "rev-parse", "--is-shallow-repository") === "true")
+      console.warn(`  ! ${local} is a shallow clone, so "What's new" may miss the latest release. Run: git -C ${local} fetch --unshallow`);
     return local;
   }
   const dir = mkdtempSync(join(tmpdir(), "copilots-studio-"));
   tempDirs.push(dir);
   console.log(`Cloning ${repo}…`);
-  execFileSync("git", ["clone", "--depth", "1", `https://github.com/${repo}.git`, dir], { stdio: "inherit" });
+  // With history: every commit, but file contents only for the latest one (a "blobless" clone), so it stays quick.
+  const depth = history ? ["--filter=blob:none"] : ["--depth", "1"];
+  execFileSync("git", ["clone", ...depth, `https://github.com/${repo}.git`, dir], { stdio: "inherit" });
   return dir;
 }
 
@@ -125,6 +130,7 @@ function syncExpertAgents(dir) {
         autonomy: found.autonomy,
         humanJudgement: found.humanJudgement,
         discipline: store,
+        folder: `${store}/${found.folder}`,
         source: `${meta.url}/tree/main/${store}/${found.folder}`,
       });
     }
@@ -150,9 +156,78 @@ function syncExpertAgents(dir) {
     ...meta,
     npmPackage: pkg.name,
     installer,
+    whatsNew: whatsNewSince(dir, meta, agents, whatsNewDate()),
     disciplines,
     agents,
   };
+}
+
+// "What's new": skills added to main, read from its history.
+//
+// Pull requests are merged into main, so following main's own line of commits (--first-parent)
+// treats each merged pull request as one release.
+//   - With a "since" date (whats-new.config.json, or WHATS_NEW_SINCE for one sync): every release
+//     on or after that date.
+//   - Without one: only the most recent release that added skills. A later commit that adds none,
+//     like a docs fix, doesn't empty the page: it keeps showing the last release that did.
+function whatsNewSince(dir, meta, agents, since) {
+  const SEP = "\u001e";
+  const out = execFileSync(
+    "git",
+    ["log", "--first-parent", "--diff-filter=A", `--format=${SEP}%H%x09%cs%x09%s%x09%b`, "--name-only", "-z", "--", "*-agents-store/*/agent.md", "*-agents-store/*/SKILL.md"],
+    { cwd: dir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 },
+  );
+
+  const releases = [];
+  const seen = new Set();
+  for (const entry of out.split(SEP).filter((e) => e.trim())) {
+    const [header, ...rest] = entry.split("\0");
+    const [commit, date, subject, body = ""] = header.split("\t");
+    if (since && date < since) break; // history is newest first, so everything after this is older
+    const files = rest.join("\n").split(/[\n\0]/).map((f) => f.trim()).filter((f) => /-agents-store\/[^/]+\/(agent|SKILL)\.md$/.test(f));
+    const folders = [...new Set(files.map((f) => f.split("/").slice(0, 2).join("/")))];
+    // Only skills that still exist, each counted once, in the newest release that added it.
+    const added = folders.map((f) => agents.find((a) => a.folder === f)).filter((a) => a && !seen.has(a.name));
+    if (added.length === 0) continue;
+    added.forEach((a) => seen.add(a.name));
+
+    const pr = subject.match(/^Merge pull request #(\d+)/);
+    const prTitle = pr ? squash(body.split("\n").find((l) => l.trim()) ?? "") : "";
+    releases.push({
+      commit,
+      shortCommit: commit.slice(0, 7),
+      date,
+      title: prTitle || squash(subject),
+      pullRequest: pr ? Number(pr[1]) : null,
+      url: pr ? `${meta.url}/pull/${pr[1]}` : `${meta.url}/commit/${commit}`,
+      agents: added.map((a) => a.name),
+    });
+    if (!since) break;
+  }
+
+  if (releases.length === 0) {
+    if (since) console.warn(`  ! No skills were added on or after ${since}, so the What's new page will say so.`);
+    else console.warn("  ! No commit that adds skills was found, so the What's new page will be empty. Is the clone shallow?");
+  }
+  return {
+    since: since ?? null,
+    newest: releases[0]?.date ?? null,
+    oldest: releases.at(-1)?.date ?? null,
+    releases,
+    agents: releases.flatMap((r) => r.agents),
+  };
+}
+
+// The "since" date: WHATS_NEW_SINCE for a single sync, else whats-new.config.json, else none.
+function whatsNewDate() {
+  const fromEnv = process.env.WHATS_NEW_SINCE?.trim();
+  let value = fromEnv || null;
+  const file = new URL("../whats-new.config.json", import.meta.url);
+  if (!value && existsSync(file)) value = JSON.parse(readFileSync(file, "utf8")).since ?? null;
+  if (value === null || value === "") return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(`${value}T00:00:00Z`)))
+    throw new Error(`What's new "since" must be a date like 2026-12-09; got "${value}"`);
+  return value;
 }
 
 // ---------------------------------------------------------------- ai-dlc-base
@@ -279,6 +354,12 @@ try {
   writeFileSync(new URL("delivery-framework.json", OUT_DIR), JSON.stringify(framework, null, 2) + "\n");
 
   console.log(`ide-expert-agents @ ${expert.commit}: ${expert.agents.length} agents in ${expert.disciplines.length} disciplines`);
+  {
+    const w = expert.whatsNew;
+    const scope = w.since ? `since ${w.since}` : "latest release";
+    const prs = w.releases.map((r) => (r.pullRequest ? `#${r.pullRequest}` : r.shortCommit)).join(", ");
+    console.log(`  What's new (${scope}): ${w.agents.length} skills${prs ? ` from ${prs}` : ""}`);
+  }
   console.log(
     `ai-dlc-base @ ${framework.commit}: ${framework.agents.length} agents, ${framework.skills.length} skills, ` +
       `${framework.phases.reduce((n, p) => n + p.activities.length, 0)} adoption activities`,

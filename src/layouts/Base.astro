@@ -5,7 +5,7 @@ import { expert, framework } from "../lib/catalog";
 interface Props {
   title: string;
   description: string;
-  current?: "home" | "agents" | "framework";
+  current?: "home" | "agents" | "framework" | "new";
 }
 
 const { title, description, current = "home" } = Astro.props;
@@ -37,12 +37,15 @@ const formatDate = (d: string) =>
         </a>
         <ul>
           <li>
-            <a href={`${base}expert-agents/`} aria-current={current === "agents" ? "page" : undefined} class="to-agents">Expert Agents</a>
+            <a href={`${base}expert-agents/`} aria-current={current === "agents" ? "page" : undefined} class="to-agents"><span class="wide">Expert </span>Agents</a>
           </li>
           <li>
             <a href={`${base}delivery-framework/`} aria-current={current === "framework" ? "page" : undefined} class="to-framework"
-              >Delivery Framework</a
+              ><span class="wide">Delivery </span>Framework</a
             >
+          </li>
+          <li>
+            <a href={`${base}whats-new/`} aria-current={current === "new" ? "page" : undefined} class="to-new">What’s new</a>
           </li>
         </ul>
       </nav>
@@ -179,6 +182,23 @@ const formatDate = (d: string) =>
   }
   .nav ul a.to-framework[aria-current="page"] {
     border-color: var(--framework-fill);
+  }
+  .nav ul a.to-new[aria-current="page"] {
+    border-color: var(--pine);
+  }
+
+  .nav ul a {
+    white-space: nowrap;
+  }
+
+  /* On phones the links drop their first word: Agents, Framework, What’s new. */
+  @media (max-width: 30rem) {
+    .nav ul {
+      gap: 1rem;
+    }
+    .nav .wide {
+      display: none;
+    }
   }
 
   @media (max-width: 34rem) {

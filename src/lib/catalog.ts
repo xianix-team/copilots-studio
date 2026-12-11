@@ -124,6 +124,26 @@ for (const stage of LOOP) {
 }
 
 export const agentByName = (n: string) => expert.agents.find((a) => a.name === n)!;
+
+/**
+ * What's new: skills added since the chosen date, or in the latest release when no date is set.
+ * `releases` are the merged pull requests (or commits) that added them, newest first.
+ */
+export const whatsNew = (() => {
+  const w = expert.whatsNew;
+  if (!w) return null;
+  const releases = w.releases.map((r) => ({ ...r, agents: r.agents.map(agentByName).filter(Boolean) }));
+  return { ...w, releases, agents: releases.flatMap((r) => r.agents) };
+})();
+export const isNew = (name: string) => !!whatsNew?.agents.some((a) => a.name === name);
+export const releaseOf = (name: string) => whatsNew?.releases.find((r) => r.agents.some((a) => a.name === name));
+export const listOf = (items: string[]) =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+
+export { explain } from "./explain";
+
+export const formatDate = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 export const skillByName = (n: string) => framework.skills.find((s) => s.name === n)!;
 
 /** One flat list for the command palette, across both libraries. */

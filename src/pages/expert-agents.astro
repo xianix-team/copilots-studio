@@ -1,8 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
 import Ratings from "../components/Ratings.astro";
-import { LEVELS, RATINGS, TOOLS, disciplines, expert, levelName, totals } from "../lib/catalog";
+import { LEVELS, RATINGS, TOOLS, disciplines, expert, isNew, levelName, totals } from "../lib/catalog";
 import { INSTALL_TOOLS, SCRIPT_FILENAME } from "../lib/install-script";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 
 const byDiscipline = disciplines.map((d) => ({
   ...d,
@@ -252,7 +254,14 @@ docker run -d -p 3000:3000 --name ide-expert-agents ide-expert-agents-mcp`;
                       data-search={`${a.name} ${a.title} ${d.name} ${a.whenToUse} ${a.description}`.toLowerCase()}
                     >
                       <div class="agent-head">
-                        <h4>{a.title}</h4>
+                        <h4>
+                          {a.title}
+                          {isNew(a.name) && (
+                            <a class="new-badge" href={`${base}whats-new/#${a.name}`}>
+                              New
+                            </a>
+                          )}
+                        </h4>
                         <Ratings autonomy={a.autonomy} judgement={a.humanJudgement} />
                       </div>
                       <p class="when">{a.whenToUse}</p>
@@ -1072,6 +1081,20 @@ docker run -d -p 3000:3000 --name ide-expert-agents ide-expert-agents-mcp`;
   .select select:focus-visible {
     outline: 3px solid var(--agents);
     outline-offset: 1px;
+  }
+
+  .new-badge {
+    display: inline-block;
+    margin-left: 0.6rem;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--agents);
+    color: var(--surface);
+    font-family: var(--body);
+    font-size: var(--step--1);
+    font-weight: 600;
+    text-decoration: none;
+    vertical-align: 0.2em;
   }
 
   .agent-head {

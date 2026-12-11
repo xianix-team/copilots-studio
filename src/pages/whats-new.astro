@@ -1,0 +1,689 @@
+---
+import Base from "../layouts/Base.astro";
+import Ratings from "../components/Ratings.astro";
+import {
+  RATINGS,
+  TOOLS,
+  disciplineName,
+  disciplines,
+  expert,
+  explain,
+  formatDate,
+  listOf,
+  releaseOf,
+  whatsNew,
+} from "../lib/catalog";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const pageUrl = new URL(`${base}whats-new/`, Astro.site).href;
+const skills = whatsNew?.agents.map((a) => ({ ...a, ...explain(a), release: releaseOf(a.name)! })) ?? [];
+const n = skills.length;
+const releases = whatsNew?.releases ?? [];
+const since = whatsNew?.since ?? null;
+const words = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+const countWord = (k: number) => words[k] ?? String(k);
+const skillWord = (k: number) => (k === 1 ? "skill" : "skills");
+const releaseName = (r: (typeof releases)[number]) => (r.pullRequest ? `pull request #${r.pullRequest}` : `commit ${r.shortCommit}`);
+
+// Group by discipline, in the site's usual discipline order; within one, newest first.
+const groups = disciplines
+  .map((d) => ({ id: d.id, name: d.name, skills: skills.filter((s) => s.discipline === d.id) }))
+  .filter((g) => g.skills.length > 0);
+
+const headline = since
+  ? `${countWord(n)} new ${skillWord(n)} since ${formatDate(since)}`
+  : `${countWord(n)} new ${skillWord(n)} for ${listOf(groups.map((g) => g.name))}`;
+
+// Plain text for an email or Teams post. Everything in it comes from the synced catalog.
+const announcement =
+  n === 0
+    ? ""
+    : [
+        since
+          ? `New in 99x IDE Expert Agents since ${formatDate(since)}`
+          : `New in 99x IDE Expert Agents, ${formatDate(whatsNew!.newest!)}`,
+        "",
+        groups.length > 1
+          ? `${countWord(n)} new ${skillWord(n)} across ${listOf(groups.map((g) => g.name))}.`
+          : `${countWord(n)} new ${skillWord(n)}: ${listOf(skills.map((s) => s.title))}.`,
+        "",
+        ...groups.flatMap((g) => [
+          ...(groups.length > 1 ? [g.name] : []),
+          ...g.skills.map((s) => {
+            // A long list stays scannable in an email: one line each. The page has the rest.
+            const line = s.when && n <= 5 ? `${s.short} ${s.when}` : s.short;
+            return groups.length > 1 ? `- ${s.title}: ${line}` : `${s.title}\n${line}\n`;
+          }),
+          ...(groups.length > 1 ? [""] : []),
+        ]),
+        `See what they do, and install them: ${pageUrl}`,
+      ].join("\n");
+---
+
+<Base
+  title="What’s new"
+  current="new"
+  description={n ? `New in 99x IDE Expert Agents: ${listOf(skills.map((s) => s.title))}.` : "The latest skills added to 99x IDE Expert Agents."}
+>
+  {
+    n > 0 ? (
+      <>
+        <section class="intro">
+          <div class="wrap intro-grid">
+            <div class="intro-copy">
+              <p class="lib agents">What’s new in IDE Expert Agents</p>
+              <h1>{headline}</h1>
+              <p class="lede">
+                {groups.length > 1 ? `For ${listOf(groups.map((g) => g.name))}. ` : `${listOf(skills.map((s) => s.title))}. `}
+                Here’s what each one does, when to reach for it, and how to try it.
+              </p>
+              {releases.length === 1 ? (
+                <p class="release">
+                  Added <time datetime={releases[0].date}>{formatDate(releases[0].date)}</time> in{" "}
+                  <a href={releases[0].url}>{releaseName(releases[0])}</a>
+                  {releases[0].title && <>: {releases[0].title}</>}
+                </p>
+              ) : (
+                <details class="release-list">
+                  <summary>
+                    From {releases.length} pull requests merged{" "}
+                    {whatsNew!.oldest === whatsNew!.newest
+                      ? `on ${formatDate(whatsNew!.newest!)}`
+                      : `between ${formatDate(whatsNew!.oldest!)} and ${formatDate(whatsNew!.newest!)}`}
+                  </summary>
+                  <ul>
+                    {releases.map((r) => (
+                      <li>
+                        <a href={r.url}>{releaseName(r)}</a>, {formatDate(r.date)}: {r.title}{" "}
+                        <span class="muted">
+                          ({r.agents.length} {skillWord(r.agents.length)})
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </div>
+
+            <aside class="share" aria-labelledby="share-title">
+              <h2 id="share-title">Send this to the team</h2>
+              <p>Paste it into an email or a Teams post. It links back to this page.</p>
+              <pre class="announcement"><code id="announcement" data-url={pageUrl}>{announcement}</code></pre>
+              <div class="share-actions">
+                <button type="button" class="button light" data-copy data-copy-from="announcement">
+                  Copy announcement
+                </button>
+                <button type="button" class="copy-button on-pine" id="copy-page-link" data-copy={pageUrl}>
+                  Copy link
+                </button>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="section" aria-label="The new skills">
+          <div class="wrap">
+            <div class="skills-bar">
+              <fieldset class="segmented">
+                <legend class="visually-hidden">Show commands for</legend>
+                {TOOLS.map((t, i) => (
+                  <label>
+                    <input type="radio" name="new-tool" value={t.id} checked={i === 0} />
+                    <span>{t.name}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <a href={`${base}expert-agents/#cart`} class="cart-link" id="cart-link" hidden>
+                View cart and install (<span id="cart-n">0</span>)
+              </a>
+            </div>
+
+            {groups.length > 1 && (
+              <nav class="jump" aria-label="Jump to a discipline">
+                {groups.map((g) => (
+                  <a href={`#new-${g.id}`}>
+                    {g.name} <span>{g.skills.length}</span>
+                  </a>
+                ))}
+              </nav>
+            )}
+
+            {groups.map((g) => (
+              <section class="group" id={`new-${g.id}`} aria-labelledby={`new-h-${g.id}`}>
+                <h2 class="group-title" id={`new-h-${g.id}`}>
+                  {g.name}
+                </h2>
+                <ol class="new-skills">
+                  {g.skills.map((s) => (
+                    <li class="new-skill" id={s.name}>
+                      <div class="new-main">
+                        <h3 class="skill-title">{s.title}</h3>
+                        {releases.length > 1 && (
+                          <p class="added">
+                            Added {formatDate(s.release.date)} in <a href={s.release.url}>{releaseName(s.release)}</a>
+                          </p>
+                        )}
+                        <p class="in-short">{s.short}</p>
+                        {s.when && <p class="when">{s.when}</p>}
+
+                        {s.body && (
+                          <>
+                            <h4>What it does</h4>
+                            <p class="body">{s.body}</p>
+                          </>
+                        )}
+
+                        {s.asks.length > 0 && (
+                          <>
+                            <h4>Things you can ask</h4>
+                            <ul class="asks">
+                              {s.asks.map((q) => (
+                                <li>“{q}”</li>
+                              ))}
+                            </ul>
+                          </>
+                        )}
+                      </div>
+
+                      <div class="new-side">
+                        <h4>How much it does on its own</h4>
+                        <Ratings autonomy={s.autonomy} judgement={s.humanJudgement} />
+                        <dl class="levels">
+                          {s.autonomy && (
+                            <div>
+                              <dt>Autonomy</dt>
+                              <dd>{RATINGS.autonomy.levels[s.autonomy as keyof typeof RATINGS.autonomy.levels]}</dd>
+                            </div>
+                          )}
+                          {s.humanJudgement && (
+                            <div>
+                              <dt>Human judgement</dt>
+                              <dd>
+                                {RATINGS.humanJudgement.levels[s.humanJudgement as keyof typeof RATINGS.humanJudgement.levels]}
+                              </dd>
+                            </div>
+                          )}
+                        </dl>
+
+                        <h4>Try it</h4>
+                        <p class="hint" data-hint>
+                          Type
+                        </p>
+                        <div class="try">
+                          <code id={`cmd-${s.name}`} data-name={s.name}>
+                            {TOOLS[0].command(s.name)}
+                          </code>
+                          <button type="button" class="copy-button" data-copy data-copy-from={`cmd-${s.name}`}>
+                            Copy
+                          </button>
+                        </div>
+                        <div class="side-actions">
+                          {expert.installer && (
+                            <button type="button" class="cart-toggle" data-cart-item={s.name} aria-pressed="false">
+                              Add to cart
+                            </button>
+                          )}
+                          <a href={`${base}expert-agents/#${s.name}`}>See it in the catalog</a>
+                          <a href={s.source}>Source</a>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+
+            <p class="older">
+              Looking for something else? <a href={`${base}expert-agents/`}>Browse all {expert.agents.length} expert agents</a>.
+            </p>
+          </div>
+        </section>
+      </>
+    ) : (
+      <section class="section">
+        <div class="wrap empty-state">
+          <h1>What’s new</h1>
+          <p class="lede">
+            {since ? `No new skills have been added since ${formatDate(since)}.` : "No new skills to show yet."}{" "}
+            <a href={`${base}expert-agents/`}>Browse all {expert.agents.length} expert agents</a>.
+          </p>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<script>
+  import { TOOLS } from "../lib/tools";
+
+  // Link to the address this page is actually served from, wherever the site is hosted.
+  const here = location.origin + location.pathname;
+  const ann = document.querySelector<HTMLElement>("#announcement");
+  if (ann?.dataset.url && /^https?:/.test(here)) {
+    ann.textContent = ann.textContent!.split(ann.dataset.url).join(here);
+    document.querySelector<HTMLButtonElement>("#copy-page-link")!.dataset.copy = here;
+  }
+
+  // Commands follow the tool picked anywhere on the site.
+  const radios = document.querySelectorAll<HTMLInputElement>('input[name="new-tool"]');
+  function setTool(id: string) {
+    const tool = TOOLS.find((t) => t.id === id) ?? TOOLS[0];
+    document.querySelectorAll<HTMLElement>("code[data-name]").forEach((c) => (c.textContent = tool.command(c.dataset.name!)));
+    document.querySelectorAll<HTMLElement>("[data-hint]").forEach((h) => (h.textContent = tool.hint));
+    radios.forEach((r) => (r.checked = r.value === tool.id));
+    try {
+      localStorage.setItem("copilots-tool", tool.id);
+    } catch {}
+  }
+  radios.forEach((r) => r.addEventListener("change", () => setTool(r.value)));
+  let saved = "claude";
+  try {
+    saved = localStorage.getItem("copilots-tool") ?? saved;
+  } catch {}
+  setTool(saved);
+
+  // Adds to the same cart the Expert Agents page checks out from.
+  const STORE = "copilots-cart";
+  type Cart = { skills: string[]; tools: string[]; replace: boolean };
+  const read = (): Cart => {
+    try {
+      const c = JSON.parse(localStorage.getItem(STORE) ?? "null");
+      if (c && Array.isArray(c.skills)) return { skills: c.skills, tools: c.tools ?? [], replace: !!c.replace };
+    } catch {}
+    return { skills: [], tools: [], replace: false };
+  };
+  const link = document.querySelector<HTMLAnchorElement>("#cart-link");
+  const count = document.querySelector<HTMLElement>("#cart-n");
+  function render() {
+    const cart = read();
+    document.querySelectorAll<HTMLButtonElement>("[data-cart-item]").forEach((b) => {
+      const inCart = cart.skills.includes(b.dataset.cartItem!);
+      b.setAttribute("aria-pressed", String(inCart));
+      b.textContent = inCart ? "In cart" : "Add to cart";
+    });
+    if (link && count) {
+      count.textContent = String(cart.skills.length);
+      link.hidden = cart.skills.length === 0;
+    }
+  }
+  document.querySelectorAll<HTMLButtonElement>("[data-cart-item]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const cart = read();
+      const name = b.dataset.cartItem!;
+      cart.skills = cart.skills.includes(name) ? cart.skills.filter((s) => s !== name) : [...cart.skills, name];
+      try {
+        localStorage.setItem(STORE, JSON.stringify(cart));
+      } catch {}
+      render();
+    }),
+  );
+  render();
+  window.addEventListener("pageshow", render);
+</script>
+
+<style>
+  .intro {
+    padding-block: clamp(3rem, 7vw, 5rem);
+    background: var(--agents-tint);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (max-width: 60rem) {
+    .intro-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .intro-copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+  }
+
+  .release {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .share {
+    display: grid;
+    gap: 0.85rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border-radius: var(--radius-m);
+    background: var(--pine);
+    color: var(--on-pine);
+    min-width: 0;
+  }
+
+  .share h2 {
+    font-size: var(--step-1);
+    color: var(--on-pine);
+  }
+
+  .share > p {
+    color: var(--on-pine-muted);
+    font-size: 0.9375rem;
+  }
+
+  .announcement {
+    margin: 0;
+    padding: 1rem 1.1rem;
+    max-height: 17rem;
+    overflow: auto;
+    border-radius: var(--radius-s);
+    background: var(--pine-2);
+    color: var(--on-pine);
+    font-family: var(--body);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+
+  .announcement code {
+    font-family: inherit;
+    font-size: inherit;
+  }
+
+  .share-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .button.light {
+    background: var(--on-pine);
+    color: var(--pine);
+    border-color: var(--on-pine);
+  }
+
+  .button.light:hover {
+    background: var(--surface);
+  }
+
+  .copy-button.on-pine {
+    background: transparent;
+    color: var(--on-pine);
+    border-color: var(--pine-3);
+    padding: 0.55rem 1rem;
+  }
+
+  .copy-button.on-pine:hover {
+    background: var(--pine-2);
+  }
+
+  .skills-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .cart-link {
+    font-weight: 600;
+    color: var(--agents);
+  }
+
+  .new-skills {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .new-skill {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    scroll-margin-top: 5.5rem;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--rule);
+    border-top: 6px solid var(--agents);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    scroll-margin-top: 5.5rem;
+  }
+
+  @media (max-width: 56rem) {
+    .new-skill {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .new-main,
+  .new-side {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .release-list {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .release-list summary {
+    cursor: pointer;
+    color: var(--pine);
+    font-weight: 500;
+  }
+
+  .release-list ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.75rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .jump a {
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--rule);
+    background: var(--surface);
+    color: var(--pine);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+
+  .jump a:hover {
+    border-color: var(--agents);
+  }
+
+  .jump span {
+    margin-left: 0.3rem;
+    color: var(--muted);
+  }
+
+  .group + .group {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .group {
+    scroll-margin-top: 5.5rem;
+  }
+
+  .group-title {
+    font-size: var(--step-2);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--pine);
+  }
+
+  .skill-title {
+    font-size: var(--step-3);
+    font-weight: 700;
+    font-variation-settings: "wdth" 88, "opsz" 72;
+    letter-spacing: -0.012em;
+  }
+
+  .added {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .added a {
+    color: inherit;
+  }
+
+  .empty-state {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .in-short {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: var(--pine);
+    max-width: 60ch;
+  }
+
+  .when {
+    color: var(--text);
+    max-width: var(--measure);
+    padding-left: 1rem;
+    border-left: 3px solid var(--agents);
+  }
+
+  .new-skill h4 {
+    margin-top: 0.75rem;
+    font-family: var(--display);
+    font-size: 1.0625rem;
+    font-weight: 650;
+    font-variation-settings: "wdth" 95;
+    color: var(--pine);
+  }
+
+  .new-side h4:first-child {
+    margin-top: 0;
+  }
+
+  .body {
+    color: var(--muted);
+    max-width: var(--measure);
+  }
+
+  .asks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .asks li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: var(--agents-tint);
+    color: var(--pine);
+    font-size: 0.9375rem;
+  }
+
+  .levels {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.25rem 0 0;
+    font-size: 0.9375rem;
+  }
+
+  .levels dt {
+    font-weight: 600;
+    color: var(--pine);
+  }
+
+  .levels dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .hint {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .try {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .try code {
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    background: var(--paper-sunk);
+    color: var(--pine);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .side-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1.25rem;
+    margin-top: 0.75rem;
+    font-size: var(--step--1);
+  }
+
+  .side-actions a {
+    color: var(--muted);
+  }
+
+  .cart-toggle {
+    font: inherit;
+    font-size: var(--step--1);
+    font-weight: 600;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--agents);
+    background: transparent;
+    color: var(--agents);
+    cursor: pointer;
+  }
+
+  .cart-toggle:hover {
+    background: var(--agents-tint);
+  }
+
+  .cart-toggle[aria-pressed="true"] {
+    background: var(--agents);
+    color: var(--surface);
+  }
+
+  .cart-toggle[aria-pressed="true"]::before {
+    content: "✓ ";
+  }
+
+  .older {
+    margin-top: 2.5rem;
+    color: var(--muted);
+  }
+</style>

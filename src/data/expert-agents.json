@@ -10,6 +10,29 @@
     "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/0bce02beb627ed3c57f509f6cd0b1b0f772e5783/scripts/install-skills.sh",
     "sha256": "fb290a35aaf761aecbe1922fa36a54c29bdef0dee83baadda1594ddc4cbcc022"
   },
+  "whatsNew": {
+    "since": null,
+    "newest": "2026-12-11",
+    "oldest": "2026-12-11",
+    "releases": [
+      {
+        "commit": "0bce02beb627ed3c57f509f6cd0b1b0f772e5783",
+        "shortCommit": "0bce02b",
+        "date": "2026-12-11",
+        "title": "Add skill-inspector and skill-localizer agents in skill-engineering-agents-store",
+        "pullRequest": 68,
+        "url": "https://github.com/xianix-team/ide-expert-agents/pull/68",
+        "agents": [
+          "skill-inspector",
+          "skill-localizer"
+        ]
+      }
+    ],
+    "agents": [
+      "skill-inspector",
+      "skill-localizer"
+    ]
+  },
   "disciplines": [
     {
       "id": "idf-agents-store",
@@ -96,6 +119,7 @@
       "autonomy": "low",
       "humanJudgement": "high",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/design-session",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/design-session"
     },
     {
@@ -106,6 +130,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/bolt-risk-assessment",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/bolt-risk-assessment"
     },
     {
@@ -116,6 +141,7 @@
       "autonomy": "low",
       "humanJudgement": "high",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/uat",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/uat"
     },
     {
@@ -126,6 +152,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/root-cause-analysis",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/root-cause-analysis"
     },
     {
@@ -136,6 +163,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/progress-digest",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/progress-digest"
     },
     {
@@ -146,6 +174,7 @@
       "autonomy": "low",
       "humanJudgement": "low",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/new-engineer-induction",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/new-engineer-induction"
     },
     {
@@ -156,6 +185,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/process-health",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/process-health"
     },
     {
@@ -166,6 +196,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/dependency-audit",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/dependency-audit"
     },
     {
@@ -176,6 +207,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "idf-agents-store",
+      "folder": "idf-agents-store/codebase-archaeology",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/idf-agents-store/codebase-archaeology"
     },
     {
@@ -186,6 +218,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "devops-agents-store",
+      "folder": "devops-agents-store/iac-generator",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/devops-agents-store/iac-generator"
     },
     {
@@ -196,6 +229,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "architect-agents-store",
+      "folder": "architect-agents-store/product-backend-architect",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/architect-agents-store/product-backend-architect"
     },
     {
@@ -206,6 +240,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "architect-agents-store",
+      "folder": "architect-agents-store/product-frontend-architect",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/architect-agents-store/product-frontend-architect"
     },
     {
@@ -216,6 +251,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "architect-agents-store",
+      "folder": "architect-agents-store/deployment-architect",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/architect-agents-store/deployment-architect"
     },
     {
@@ -226,6 +262,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "architect-agents-store",
+      "folder": "architect-agents-store/agentic-ai-reviewer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/architect-agents-store/agentic-ai-reviewer"
     },
     {
@@ -236,6 +273,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "architect-agents-store",
+      "folder": "architect-agents-store/product-engineering-essentials",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/architect-agents-store/product-engineering-essentials"
     },
     {
@@ -246,6 +284,7 @@
       "autonomy": "low",
       "humanJudgement": "high",
       "discipline": "architect-agents-store",
+      "folder": "architect-agents-store/release-readiness-checklist",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/architect-agents-store/release-readiness-checklist"
     },
     {
@@ -256,6 +295,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "coding-agents-store",
+      "folder": "coding-agents-store/error-handling-audit",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/error-handling-audit"
     },
     {
@@ -266,6 +306,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "coding-agents-store",
+      "folder": "coding-agents-store/runtime-debugger",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/runtime-debugger"
     },
     {
@@ -276,6 +317,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "coding-agents-store",
+      "folder": "coding-agents-store/observability-implementer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/observability-implementer"
     },
     {
@@ -286,6 +328,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "coding-agents-store",
+      "folder": "coding-agents-store/auth-implementer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/auth-implementer"
     },
     {
@@ -296,6 +339,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "coding-agents-store",
+      "folder": "coding-agents-store/code-cleanup",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/code-cleanup"
     },
     {
@@ -306,6 +350,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "coding-agents-store",
+      "folder": "coding-agents-store/legacy-modernizer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/legacy-modernizer"
     },
     {
@@ -316,6 +361,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "coding-agents-store",
+      "folder": "coding-agents-store/token-efficiency-coach",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/token-efficiency-coach"
     },
     {
@@ -326,6 +372,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/owasp-security-scanner",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/owasp-security-scanner"
     },
     {
@@ -336,6 +383,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/black-box-testing",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/black-box-testing"
     },
     {
@@ -346,6 +394,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/white-box-testing",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/white-box-testing"
     },
     {
@@ -356,6 +405,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/ui-ux-accessibility-testing",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/ui-ux-accessibility-testing"
     },
     {
@@ -366,6 +416,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/test-cases-from-code",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/test-cases-from-code"
     },
     {
@@ -376,6 +427,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/smoke-sanity-testing",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/smoke-sanity-testing"
     },
     {
@@ -386,6 +438,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/exploratory-testing",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/exploratory-testing"
     },
     {
@@ -396,6 +449,7 @@
       "autonomy": "low",
       "humanJudgement": "low",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/explore-and-build",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/explore-and-build"
     },
     {
@@ -406,6 +460,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/bug-report",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/bug-report"
     },
     {
@@ -416,6 +471,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "qa-agents-store",
+      "folder": "qa-agents-store/test-case-generator",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/qa-agents-store/test-case-generator"
     },
     {
@@ -426,6 +482,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/persona-builder",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/persona-builder"
     },
     {
@@ -436,6 +493,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/journey-mapper",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/journey-mapper"
     },
     {
@@ -446,6 +504,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/service-blueprint",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/service-blueprint"
     },
     {
@@ -456,6 +515,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/competitive-analysis",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/competitive-analysis"
     },
     {
@@ -466,6 +526,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/prototype-builder",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/prototype-builder"
     },
     {
@@ -476,6 +537,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/design-consistency-audit",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/design-consistency-audit"
     },
     {
@@ -486,6 +548,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/design-concept-lab",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/design-concept-lab"
     },
     {
@@ -496,6 +559,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/ixd-review",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/ixd-review"
     },
     {
@@ -506,6 +570,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/design-rationale",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/design-rationale"
     },
     {
@@ -516,6 +581,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "pre-sales-agents-store",
+      "folder": "pre-sales-agents-store/explore-agentic-ai-usecases",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/pre-sales-agents-store/explore-agentic-ai-usecases"
     },
     {
@@ -526,6 +592,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "pre-sales-agents-store",
+      "folder": "pre-sales-agents-store/ai-readiness-assessment",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/pre-sales-agents-store/ai-readiness-assessment"
     },
     {
@@ -536,6 +603,7 @@
       "autonomy": "low",
       "humanJudgement": "high",
       "discipline": "pre-sales-agents-store",
+      "folder": "pre-sales-agents-store/discovery-interview",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/pre-sales-agents-store/discovery-interview"
     },
     {
@@ -546,6 +614,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "pre-sales-agents-store",
+      "folder": "pre-sales-agents-store/elaborate",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/pre-sales-agents-store/elaborate"
     },
     {
@@ -556,6 +625,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "pre-sales-agents-store",
+      "folder": "pre-sales-agents-store/estimate",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/pre-sales-agents-store/estimate"
     },
     {
@@ -566,6 +636,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "pre-sales-agents-store",
+      "folder": "pre-sales-agents-store/proposal",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/pre-sales-agents-store/proposal"
     },
     {
@@ -576,6 +647,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "pre-sales-agents-store",
+      "folder": "pre-sales-agents-store/casestudy-drafter",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/pre-sales-agents-store/casestudy-drafter"
     },
     {
@@ -586,6 +658,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "data-platform-agents-store",
+      "folder": "data-platform-agents-store/repo-analyst",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/repo-analyst"
     },
     {
@@ -596,6 +669,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "data-platform-agents-store",
+      "folder": "data-platform-agents-store/due-diligence",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/due-diligence"
     },
     {
@@ -606,6 +680,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "data-platform-agents-store",
+      "folder": "data-platform-agents-store/architecture-advisor",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/architecture-advisor"
     },
     {
@@ -616,6 +691,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "data-platform-agents-store",
+      "folder": "data-platform-agents-store/opportunity-scout",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/opportunity-scout"
     },
     {
@@ -626,6 +702,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "data-platform-agents-store",
+      "folder": "data-platform-agents-store/data-platform-developer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/data-platform-developer"
     },
     {
@@ -636,6 +713,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "data-platform-agents-store",
+      "folder": "data-platform-agents-store/data-platform-validator",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/data-platform-validator"
     },
     {
@@ -646,6 +724,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "data-platform-agents-store",
+      "folder": "data-platform-agents-store/regression-monitor",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/regression-monitor"
     },
     {
@@ -656,6 +735,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "data-platform-agents-store",
+      "folder": "data-platform-agents-store/context-keeper",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/context-keeper"
     },
     {
@@ -666,6 +746,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "compliance-agents-store",
+      "folder": "compliance-agents-store/ai-excellence-audit",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/ai-excellence-audit"
     },
     {
@@ -676,6 +757,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "compliance-agents-store",
+      "folder": "compliance-agents-store/eu-ai-act-controls-reviewer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/eu-ai-act-controls-reviewer"
     },
     {
@@ -686,6 +768,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "compliance-agents-store",
+      "folder": "compliance-agents-store/gdpr-controls-reviewer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/gdpr-controls-reviewer"
     },
     {
@@ -696,6 +779,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "compliance-agents-store",
+      "folder": "compliance-agents-store/policy-and-agreement-advisor",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/policy-and-agreement-advisor"
     },
     {
@@ -706,6 +790,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "compliance-agents-store",
+      "folder": "compliance-agents-store/product-asset-threat-model",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/product-asset-threat-model"
     },
     {
@@ -716,6 +801,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "delivery-agents-store",
+      "folder": "delivery-agents-store/delivery-commitment-health-report",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/delivery-agents-store/delivery-commitment-health-report"
     },
     {
@@ -726,6 +812,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "delivery-agents-store",
+      "folder": "delivery-agents-store/planning-helper-agent",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/delivery-agents-store/planning-helper-agent"
     },
     {
@@ -736,6 +823,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "delivery-agents-store",
+      "folder": "delivery-agents-store/team-planner-and-trainer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/delivery-agents-store/team-planner-and-trainer"
     },
     {
@@ -746,6 +834,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "feature-agents-store",
+      "folder": "feature-agents-store/conversational-agent-integrator",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/feature-agents-store/conversational-agent-integrator"
     },
     {
@@ -756,6 +845,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "feature-agents-store",
+      "folder": "feature-agents-store/user-intent-extractor",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/feature-agents-store/user-intent-extractor"
     },
     {
@@ -766,6 +856,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "analyst-agents-store",
+      "folder": "analyst-agents-store/requirement-analyzer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/analyst-agents-store/requirement-analyzer"
     },
     {
@@ -776,6 +867,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "skill-engineering-agents-store",
+      "folder": "skill-engineering-agents-store/skill-inspector",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/skill-engineering-agents-store/skill-inspector"
     },
     {
@@ -786,6 +878,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "skill-engineering-agents-store",
+      "folder": "skill-engineering-agents-store/skill-localizer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/skill-engineering-agents-store/skill-localizer"
     },
     {
@@ -796,6 +889,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "mobile-agents-store",
+      "folder": "mobile-agents-store/rn-app-compliance",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-app-compliance"
     },
     {
@@ -806,6 +900,7 @@
       "autonomy": "high",
       "humanJudgement": "low",
       "discipline": "mobile-agents-store",
+      "folder": "mobile-agents-store/rn-apk-inspector",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-apk-inspector"
     },
     {
@@ -816,6 +911,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "mobile-agents-store",
+      "folder": "mobile-agents-store/rn-upgrade-guide",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-upgrade-guide"
     },
     {
@@ -826,6 +922,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "mobile-agents-store",
+      "folder": "mobile-agents-store/mobile-security-scanner",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/mobile-security-scanner"
     },
     {
@@ -836,6 +933,7 @@
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "mobile-agents-store",
+      "folder": "mobile-agents-store/rn-new-arch-migrator",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-new-arch-migrator"
     },
     {
@@ -846,6 +944,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "mobile-agents-store",
+      "folder": "mobile-agents-store/rn-performance-auditor",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-performance-auditor"
     },
     {
@@ -856,6 +955,7 @@
       "autonomy": "high",
       "humanJudgement": "high",
       "discipline": "mobile-agents-store",
+      "folder": "mobile-agents-store/deep-link-auditor",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/deep-link-auditor"
     },
     {
@@ -866,6 +966,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "seo-geo-agents-store",
+      "folder": "seo-geo-agents-store/seo-auditor",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/seo-geo-agents-store/seo-auditor"
     },
     {
@@ -876,6 +977,7 @@
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "seo-geo-agents-store",
+      "folder": "seo-geo-agents-store/geo-auditor",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/seo-geo-agents-store/geo-auditor"
     },
     {
@@ -886,6 +988,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "seo-geo-agents-store",
+      "folder": "seo-geo-agents-store/seo-implementer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/seo-geo-agents-store/seo-implementer"
     },
     {
@@ -896,6 +999,7 @@
       "autonomy": "medium",
       "humanJudgement": "medium",
       "discipline": "seo-geo-agents-store",
+      "folder": "seo-geo-agents-store/content-seo-optimizer",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/seo-geo-agents-store/content-seo-optimizer"
     }
   ]
