@@ -1,13 +1,13 @@
 {
   "repo": "xianix-team/ide-expert-agents",
   "url": "https://github.com/xianix-team/ide-expert-agents",
-  "commit": "3ea3a5e",
-  "date": "2026-12-09",
+  "commit": "0bce02b",
+  "date": "2026-12-11",
   "npmPackage": "@99x-ai-dlc/ide-expert-agents-mcp",
   "installer": {
     "path": "scripts/install-skills.sh",
-    "commit": "3ea3a5e7e0539053d1c95f75814d2baa9947b5f1",
-    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/3ea3a5e7e0539053d1c95f75814d2baa9947b5f1/scripts/install-skills.sh",
+    "commit": "0bce02beb627ed3c57f509f6cd0b1b0f772e5783",
+    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/0bce02beb627ed3c57f509f6cd0b1b0f772e5783/scripts/install-skills.sh",
     "sha256": "fb290a35aaf761aecbe1922fa36a54c29bdef0dee83baadda1594ddc4cbcc022"
   },
   "disciplines": [
@@ -23,13 +23,13 @@
     },
     {
       "id": "architect-agents-store",
-      "description": "Architecture design, review, and cloud deployment inspection — product backend and frontend architecture design, deployment fitness assessment, agentic AI review, product-engineering foundations checklist, and release readiness checklist",
+      "description": "Architecture design, review, and cloud infrastructure review — product backend and frontend architecture design, infrastructure review of IaC, pipelines, and live cloud deployments, agentic AI review, product-engineering foundations checklist, and release readiness checklist",
       "count": 6
     },
     {
       "id": "coding-agents-store",
-      "description": "Code quality and targeted improvements — error handling audit, runtime debugging from logs/crashes/requirements, observability implementation (logging/metrics/tracing) with cost guardrails, authentication/authorization implementation mapped to OWASP ASVS / NIST guidance, behavior-preserving code cleanup for vibe-coded / overgrown codebases, and token-efficiency coaching for AI-assisted development (context audit plus an always-on rule for Claude Code, Cursor, and Copilot)",
-      "count": 6
+      "description": "Code quality and targeted improvements — error handling audit, runtime debugging from logs/crashes/requirements, observability implementation (logging/metrics/tracing) with cost guardrails, authentication/authorization implementation mapped to OWASP ASVS / NIST guidance, behavior-preserving code cleanup for vibe-coded / overgrown codebases, token-efficiency coaching for AI-assisted development (context audit plus an always-on rule for Claude Code, Cursor, and Copilot), and batched framework / runtime / language-version upgrades of legacy codebases",
+      "count": 7
     },
     {
       "id": "qa-agents-store",
@@ -53,8 +53,8 @@
     },
     {
       "id": "compliance-agents-store",
-      "description": "AI compliance, information security, data protection, governance, and product policy documents — EU AI Act controls review with ISO 42001 and NIST AI RMF mapping, GDPR controls review (personal-data inventory, data-subject rights, LLM data flows, transfers) with ISO 27701 and NIST Privacy Framework mapping, an ISO 27001 product asset inventory with P1–P4 tiering, SDLC security checklist and threat model in an Excel workbook, and identifying which policies and agreements a product needs, drafting them for lawyers to complete, and reviewing submitted ones (privacy policy, EULA, SLA, support agreement, DPA) against the product, for Norway, the EU, and the EEA",
-      "count": 4
+      "description": "AI compliance, information security, data protection, governance, and product policy documents — 99x AI Engineering Excellence audit of how a team uses AI to build (8 pillars, ISO 42001 mapping), EU AI Act controls review with ISO 42001 and NIST AI RMF mapping, GDPR controls review (personal-data inventory, data-subject rights, LLM data flows, transfers) with ISO 27701 and NIST Privacy Framework mapping, an ISO 27001 product asset inventory with P1–P4 tiering, SDLC security checklist and threat model in an Excel workbook, and identifying which policies and agreements a product needs, drafting them for lawyers to complete, and reviewing submitted ones (privacy policy, EULA, SLA, support agreement, DPA) against the product, for Norway, the EU, and the EEA",
+      "count": 5
     },
     {
       "id": "delivery-agents-store",
@@ -63,13 +63,28 @@
     },
     {
       "id": "feature-agents-store",
-      "description": "Feature implementation — skills for building specific product features end-to-end, e.g. an AI \"digital salesperson\" that maps user intent (chat + generated action buttons) to the product's real features/services, with per-user preference memory and a cross-user plot library",
-      "count": 1
+      "description": "Feature implementation — skills for building specific product features end-to-end, e.g. an AI \"digital salesperson\" that maps user intent (chat + generated action buttons) to the product's real features/services, with per-user preference memory and a cross-user plot library, and a conversational AI agent added level by level (text chat, voice, lip-synced face, or realistic video avatar) with optional knowledge base, web search, MCP servers, and actions, plus built-in guardrails",
+      "count": 2
     },
     {
       "id": "analyst-agents-store",
       "description": "Business/systems analysis — critically evaluating requirements against the Paul-Elder Critical Thinking Framework before they're scoped or built",
       "count": 1
+    },
+    {
+      "id": "skill-engineering-agents-store",
+      "description": "Skill engineering — agents that work on AI skills and agents themselves: inspecting what a skill does, its security and privacy, the endpoints and external systems it interacts with, and its overall health before it is installed or published, and localizing an installed skill to fit the project it is used in",
+      "count": 2
+    },
+    {
+      "id": "mobile-agents-store",
+      "description": "Mobile app development — React Native app store compliance scanning with auto-fix, APK binary 16 KB page-size verification, version upgrade guide, security audit (OWASP Mobile Top 10), New Architecture migration (TurboModules and Fabric), performance audit (bundle size, re-renders, images, lists), and deep link / Universal Links verification",
+      "count": 7
+    },
+    {
+      "id": "seo-geo-agents-store",
+      "description": "SEO and GEO (Generative Engine Optimization) — technical SEO audit, AI search readiness audit, framework-aware fix implementation (meta tags, JSON-LD, sitemap, robots.txt, llms.txt), and content-level per-route optimization (headings, passages, internal linking)",
+      "count": 4
     }
   ],
   "agents": [
@@ -196,10 +211,10 @@
     {
       "name": "deployment-architect",
       "title": "Deployment Architect",
-      "whenToUse": "When you want to inspect a live cloud deployment on Azure, AWS, or GCP — authenticates via the local CLI, discovers all resources, produces an as-deployed architecture document, and runs a structured fitness assessment across performance, security, reliability, robustness, observability, and cost efficiency. Read-only, never modifies resources",
-      "description": "Inspect a live cloud application deployment on Azure, AWS, or GCP. Authenticates using the local CLI, discovers all deployed resources, produces an as-deployed architecture document, and runs a structured fitness assessment against non-functional quality attributes — performance, security, reliability, robustness, observability, and cost efficiency. Read-only — never modifies cloud resources. Use before a go-live review, after an incident, or as a periodic architecture health check.",
-      "autonomy": "high",
-      "humanJudgement": "medium",
+      "whenToUse": "When you want an infrastructure architecture review and improvement advice for a product on Azure, AWS, or GCP — examines the IaC (Terraform, Bicep/ARM, CloudFormation/CDK, Pulumi, Kubernetes/Helm, Dockerfiles) and CI/CD pipelines in the repo, inspects the live deployment through a read-only CLI session you log in to, detects drift between code and what is running, and scores it against Well-Architected best practice across security, reliability, performance, robustness, observability, cost, IaC quality, and pipeline safety. Writes an as-deployed architecture document and an infrastructure review with evidence-backed findings, a prioritised roadmap, and a target-state recommendation. Read-only on the cloud and the repo; can run code-only or live-only",
+      "description": "Infrastructure architecture review and consulting for applications on Azure, AWS, or GCP. Examines the infrastructure-as-code (Terraform, Bicep/ARM, CloudFormation/CDK, Pulumi, Kubernetes/Helm, Dockerfiles) and the CI/CD pipelines in the repository, inspects the real deployment through a read-only cloud CLI session the engineer logs in to, reconciles code against what is actually running (drift, click-ops, undeployed code), and scores the result against Well-Architected best practice — security, reliability, performance, robustness, observability, cost, IaC quality, and delivery-pipeline safety. Writes an as-deployed architecture document and an infrastructure review with evidence-backed findings, a prioritised improvement roadmap, and a target-state recommendation. Read-only on the cloud and the repository. Use when asked to \"review our infrastructure\", \"review our IaC / Terraform / pipelines\", \"check our cloud setup against best practice\", \"find drift between code and what's deployed\", \"how should we improve our deployment architecture\", before a go-live review, after an incident, or as a periodic architecture health check.",
+      "autonomy": "medium",
+      "humanJudgement": "high",
       "discipline": "architect-agents-store",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/architect-agents-store/deployment-architect"
     },
@@ -282,6 +297,16 @@
       "humanJudgement": "medium",
       "discipline": "coding-agents-store",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/code-cleanup"
+    },
+    {
+      "name": "legacy-modernizer",
+      "title": "Legacy Modernizer",
+      "whenToUse": "When you need to plan or carry out a major framework, runtime, or language-version upgrade in a legacy codebase (e.g. .NET Framework → modern .NET, Java 8 → 21, Spring Boot 2 → 3, React class components → hooks, Python 2 → 3). Profiles the versions actually in use, fetches the official migration guides live, maps every breaking change and deprecated API to file:line in a risk-weighted inventory, and writes a batched upgrade plan with a rollback point per batch. After sign-off it applies the upgrade in small approved batches, verified against a build/test baseline captured before the first edit. Teams can customize it without forking: an optional project profile (.legacy-modernizer.md in the target repo) sets the target, scope, commands, and project rules, and drop-in stack playbooks add stack-specific guidance (see the agent's templates/ folder). For routine dependency/CVE triage use dependency-audit instead",
+      "description": "Plans and executes major framework, runtime, and language-version upgrades in legacy codebases (e.g. .NET Framework → modern .NET, Java 8 → 21, Spring Boot 2 → 3, AngularJS → current Angular, Python 2 → 3, Node LTS jumps). Use when asked to \"upgrade the framework\", \"migrate to the new runtime/version\", \"modernize this legacy codebase\", \"remove deprecated APIs\", \"map the breaking changes\", or \"plan the upgrade\" — not for routine dependency/CVE triage (that is dependency-audit). Profiles the versions in use, fetches the official migration guides live, maps every breaking change and deprecated API to file:line evidence in a risk-weighted inventory, and writes a batched upgrade plan with a rollback point per batch. After sign-off it applies the upgrade in small batches verified against a pre-edit build/test baseline. Write-capable but approval-gated; never weakens tests, never commits or pushes unless asked.",
+      "autonomy": "medium",
+      "humanJudgement": "medium",
+      "discipline": "coding-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/coding-agents-store/legacy-modernizer"
     },
     {
       "name": "token-efficiency-coach",
@@ -634,6 +659,16 @@
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/data-platform-agents-store/context-keeper"
     },
     {
+      "name": "ai-excellence-audit",
+      "title": "AI Excellence Audit",
+      "whenToUse": "When you want to audit how a team governs and uses AI coding assistants and agents against the 99x AI Engineering Excellence Framework — 8 pillars (Process, Rules, Guardrails, Coding standards, Documentation, Skills, Automated review, Data protection) and 70 practices, each mapped to ISO/IEC 42001. Assesses agent rules files, permission and MCP configs, CI gates, CODEOWNERS, PR templates, ADRs, skills and secret hygiene from the repo, flags organisational items for a human, and writes a single Markdown report with a Baseline/Advanced maturity rating and a ranked gap list. Use before starting or renewing an engagement that allows AI tools, when onboarding a repo to agentic development, or as a CI quality gate. Read-only. An engineering gap-analysis aid — not a certification or formal ISO 42001 audit. For the regulatory fitness of an AI product you ship, use eu-ai-act-controls-reviewer",
+      "description": "Audit a code repository against the 99x AI Engineering Excellence Framework - how well the team governs and uses AI coding assistants and agents. Assesses 8 pillars (Process, Rules, Guardrails, Coding standards, Documentation, Skills, Automated review, Data protection) and 70 practices from repo evidence (agent rules files, permission and MCP configs, CI gates, CODEOWNERS, PR templates, ADRs, skills, secret hygiene), maps every finding to ISO/IEC 42001, flags organisational items for a human, and writes one Markdown report with a Baseline/Advanced maturity rating and a ranked gap list. Strictly read-only. Use when asked to \"audit our AI usage\", \"check AI excellence\", \"are we ready to use AI agents on this customer's code\", \"AI governance check\", \"ISO 42001 gap check for our dev process\", before starting or renewing an engagement that allows AI tools, or as a CI quality gate. Not for the regulatory fitness of an AI product you ship (use eu-ai-act-controls-reviewer) or personal-data processing (use gdpr-controls-reviewer).",
+      "autonomy": "high",
+      "humanJudgement": "low",
+      "discipline": "compliance-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/compliance-agents-store/ai-excellence-audit"
+    },
+    {
       "name": "eu-ai-act-controls-reviewer",
       "title": "EU AI Act Controls Reviewer",
       "whenToUse": "When you want to review an agentic-AI code repository for fitness against the EU AI Act, with every requirement cross-mapped to ISO/IEC 42001 Annex A controls and the NIST AI RMF functions. Determines the likely EU AI Act risk tier, assesses each obligation verifiable from code/config/prompts/IaC/CI/tests, flags organisational and legal items for a human, and writes a single Markdown fitness report. Read-only. A control-fitness and gap-analysis aid — not legal advice or a formal conformity assessment",
@@ -704,10 +739,20 @@
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/delivery-agents-store/team-planner-and-trainer"
     },
     {
+      "name": "conversational-agent-integrator",
+      "title": "Conversational Agent Integrator",
+      "whenToUse": "When an application should let users talk with an AI agent, or an existing AI chat should be upgraded — scans the codebase for places an agent fits (or starts from scratch), learns the situation, and recommends a level with its cost: text chat, voice (scripted read-aloud or two-way conversation over OpenAI Realtime), a free lip-synced face, or a realistic video avatar (LiveKit with Anam, Simli, Tavus, Beyond Presence, bitHuman, or another provider). Optionally adds a knowledge base (RAG), web search, MCP servers, and actions that call the application's APIs, and always builds in guardrails (on-task, injection-resistant, moderated, confirmed actions, session and cost limits, kill switch). Keeps provider keys on the server, writes a setup guide, and walks the user through getting each key. Edits code only after the plan is approved. For an assistant that matches user intent to the product's offerings (salesperson-style), use user-intent-extractor",
+      "description": "Integrates a conversational AI agent into an application. Scans the codebase for places where an agent fits (an existing AI chat, a help or support page, a form, a guided flow) or starts from scratch, learns what the user needs, and recommends a level — text chat, voice (scripted read-aloud or two-way conversation), a free lip-synced face, or a realistic video avatar (Anam, Simli, Tavus, Beyond Presence, bitHuman, or another LiveKit avatar provider) — with the cost of each. Optionally gives the agent a knowledge base (RAG), web search, MCP servers, and actions that call the application's own APIs, and sets up guardrails so the agent stays on task and safe. Keeps provider keys on the server, writes a setup guide, and walks the user through getting each key. Edits code only after the user approves the plan. Use when asked to \"add an AI chat\", \"add an AI assistant\", \"make our chatbot talk\", \"add voice to the assistant\", \"give the agent a face / avatar\", \"add a talking avatar\", or \"give the assistant a knowledge base / web search / tools\". For an assistant that matches what users want to the product's offerings, salesperson-style, use user-intent-extractor instead.",
+      "autonomy": "medium",
+      "humanJudgement": "medium",
+      "discipline": "feature-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/feature-agents-store/conversational-agent-integrator"
+    },
+    {
       "name": "user-intent-extractor",
       "title": "User Intent Extractor",
-      "whenToUse": "When building an in-app AI assistant, a \"tell us what you need\" entry point, smart onboarding, or any surface that should map a user's intent (via chat or generated action buttons) to the product's real features/services and offer the best fit — like a salesperson — instead of routing them through a fixed UI flow. Discovers the offering catalog and designs/implements three grounding layers: the offering registry, a per-user preference memory, and a curated cross-user plot library (the recurring intent-journeys the product sees over time), feeding an embedding-similarity matching pipeline with preference/plot-aware ranking",
-      "description": "Helps engineers design and implement an AI-driven \"digital sales assistant\" capability inside their own product — one that lets a user state what they want, via chat or by tapping generated action buttons, and have the app respond the way a good salesperson would, by matching that intent against the product's real features/services and offering the best fit, instead of routing the user through a fixed UI flow. Discovers the target solution's offering catalog (from code, plus optional supplementary docs), then designs and implements three layers that ground and improve the matching over time: the offering registry (what the product can sell), a per-user preference memory (what this user tends to want), and a curated plot library (the small, recurring set of intent-journeys the product sees across all users, used to bootstrap strong first offers instead of a cold start). Use when building an in-app assistant, a \"tell us what you need\" entry point, smart onboarding, or any surface meant to behave like a helpful salesperson rather than a rigid menu or wizard.",
+      "whenToUse": "When building an in-app AI assistant, a \"tell us what you need\" entry point, smart onboarding, or any surface that should map a user's intent (via chat or generated action buttons) to the product's real features/services and offer the best fit — like a salesperson — instead of routing them through a fixed UI flow. Discovers the offering catalog and designs/implements three grounding layers: the offering registry, a per-user preference memory, and a curated cross-user plot library (the recurring intent-journeys the product sees over time), feeding an embedding-similarity matching pipeline with preference/plot-aware ranking. For a chat, voice, or avatar agent that talks with users (with a knowledge base and tools), use conversational-agent-integrator",
+      "description": "Helps engineers design and implement an AI-driven \"digital sales assistant\" capability inside their own product — one that lets a user state what they want, via chat or by tapping generated action buttons, and have the app respond the way a good salesperson would, by matching that intent against the product's real features/services and offering the best fit, instead of routing the user through a fixed UI flow. Discovers the target solution's offering catalog (from code, plus optional supplementary docs), then designs and implements three layers that ground and improve the matching over time: the offering registry (what the product can sell), a per-user preference memory (what this user tends to want), and a curated plot library (the small, recurring set of intent-journeys the product sees across all users, used to bootstrap strong first offers instead of a cold start). Use when building an in-app assistant, a \"tell us what you need\" entry point, smart onboarding, or any surface meant to behave like a helpful salesperson rather than a rigid menu or wizard. To add a chat, voice, or avatar agent that talks with users (with a knowledge base and tools), use conversational-agent-integrator instead.",
       "autonomy": "medium",
       "humanJudgement": "high",
       "discipline": "feature-agents-store",
@@ -722,6 +767,136 @@
       "humanJudgement": "high",
       "discipline": "analyst-agents-store",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/analyst-agents-store/requirement-analyzer"
+    },
+    {
+      "name": "skill-inspector",
+      "title": "Skill Inspector",
+      "whenToUse": "Before installing, adopting, or publishing an AI skill or agent, or when someone asks what one does or connects to — explains it in plain language, then checks security, privacy, every endpoint and external system it can interact with, tools and permissions, reliability, transparency, efficiency, usability, and maintenance. Produces a report with a verdict, an endpoint register, data flows, evidence, and prioritised fixes. Read-only; never runs the skill or contacts its endpoints. For an application built with agents, use agentic-ai-reviewer",
+      "description": "Health check for one AI skill or agent definition (SKILL.md, agent.md, or similar) — explains in plain language what it does, then checks its security, privacy, every endpoint and external system it can interact with, its tools and permissions, reliability, transparency, efficiency, usability, and maintenance, and writes a report with a verdict, evidence, and prioritised fixes. Read-only; it never runs the inspected skill or contacts its endpoints. Use when asked to \"inspect this skill\", \"is this skill safe to install\", \"what does this agent do\", \"what does this skill connect to\", or before adopting or publishing a skill. For auditing an application built with agents, use agentic-ai-reviewer instead.",
+      "autonomy": "high",
+      "humanJudgement": "medium",
+      "discipline": "skill-engineering-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/skill-engineering-agents-store/skill-inspector"
+    },
+    {
+      "name": "skill-localizer",
+      "title": "Skill Localizer",
+      "whenToUse": "After installing a generic skill or agent in a project, or when someone asks to customize one for their project — analyses the project's code, documents, and configuration, asks only what it can't find, then edits the skill to use the project's own paths, commands, stack, terms, and conventions. Adds -localized to the skill's name, stamps it with the date, time, and person who localized it, and lists any manual cleanup. Edits only the skill and references to its name, after approval, and never weakens its safeguards. To check whether a skill is safe to use, run skill-inspector first",
+      "description": "Customizes a locally installed AI skill or agent (SKILL.md, agent.md, or similar) for the project it is in — reads the skill, analyses the project's code, documents, and configuration, asks only what it can't find, then edits the skill to use the project's own paths, commands, stack, terms, and conventions, adds -localized to its name, stamps it with the date, time, and person, and lists any manual cleanup. Edits only the skill and references to its name, after approval, and never weakens its safeguards. Use when asked to \"localize this skill\", \"customize this skill for our project\", \"adapt this agent to this repo\", or after installing a generic skill. To check whether a skill is safe to use, run skill-inspector first.",
+      "autonomy": "medium",
+      "humanJudgement": "medium",
+      "discipline": "skill-engineering-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/skill-engineering-agents-store/skill-localizer"
+    },
+    {
+      "name": "rn-app-compliance",
+      "title": "RN App Store Compliance",
+      "whenToUse": "When you want to scan a React Native project for Google Play and Apple App Store policy violations (Android 16 KB page size, NDK version, namespace, targetSdk, AGP, Gradle wrapper, New Architecture advisory; iOS PrivacyInfo, Required Reason APIs, deployment target, Xcode version), then apply all auto-fixable config changes and library upgrades after a single approval checkpoint. Detects bare React Native and Expo managed workflow. Never opens a pull request — leaves version control to the user. Use before a Play Store or App Store submission, after upgrading React Native, or when a policy deadline is approaching",
+      "description": "Scan a React Native project for Google Play and Apple App Store policy violations (Android 16 KB page size, NDK version, namespace, targetSdk, AGP, Gradle wrapper, New Architecture flag; iOS PrivacyInfo, Required Reason APIs, deployment target, Xcode version), then apply all auto-fixable config changes and required library upgrades after a single approval checkpoint. Fetches live policy thresholds from official Android/iOS developer docs on each run; falls back to bundled policy data if unreachable. Detects bare React Native and Expo managed workflow. Never opens a pull request — leaves version control to the user. Use when asked to check store compliance, fix compliance violations, or prepare for App Store or Play Store submission on a React Native project.",
+      "autonomy": "medium",
+      "humanJudgement": "medium",
+      "discipline": "mobile-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-app-compliance"
+    },
+    {
+      "name": "rn-apk-inspector",
+      "title": "RN APK Inspector",
+      "whenToUse": "When you want to verify that a built React Native APK's native .so libraries are 16 KB page-size compliant at the binary level (PT_LOAD p_align=0x4000) — not just at the build-config level. Maps failing libraries to their npm packages and minimum compliant versions. Use after applying compliance config fixes and rebuilding, to confirm the compiled artifact is ready for Android 15+ devices before Play Store submission",
+      "description": "Deep binary inspection of a built React Native APK — extracts every native .so library and checks PT_LOAD segment alignment for 16 KB page-size compliance (p_align=0x4000). Maps failing libraries to their npm packages and minimum compliant versions. Strictly read-only — never modifies code or build config. Use after a compliance scan or build to verify the compiled artifact (not just build config), when \"checking 16 KB compliance in the binary\", \"verifying APK alignment\", or \"confirming native library page size\" before a Play Store submission.",
+      "autonomy": "high",
+      "humanJudgement": "low",
+      "discipline": "mobile-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-apk-inspector"
+    },
+    {
+      "name": "rn-upgrade-guide",
+      "title": "RN Upgrade Guide",
+      "whenToUse": "When upgrading a React Native project to a new major or minor version — fetches the official RN Upgrade Helper diff for the target version, identifies breaking changes, checks native module compatibility, then applies approved config changes from the diff (Gradle, Podfile, metro config). Detects bare React Native and Expo managed workflow. Use when 'react-native upgrade' is unclear, when planning a version bump before a release, or after a React Native security advisory",
+      "description": "Guides a React Native version upgrade end-to-end: reads the installed version, fetches the official RN Upgrade Helper diff for the target version, identifies breaking changes, checks native module compatibility, then applies approved config changes from the diff. Supports bare React Native and Expo managed workflow. Fetches live upgrade diff from the React Native Upgrade Helper on each run. Use when upgrading React Native to a new major or minor version, when 'react-native upgrade' fails or is unclear, or when planning a version bump before a release.",
+      "autonomy": "medium",
+      "humanJudgement": "high",
+      "discipline": "mobile-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-upgrade-guide"
+    },
+    {
+      "name": "mobile-security-scanner",
+      "title": "Mobile Security Scanner",
+      "whenToUse": "When you want a read-only security audit of a mobile project against the OWASP Mobile Top 10 (2024) — insecure data storage (plain SharedPreferences/UserDefaults/AsyncStorage for PII/tokens), hardcoded secrets and API keys, debug flags left in production builds, sensitive data in logs, missing certificate pinning, cleartext traffic configuration, excessive AndroidManifest/Info.plist permissions, and binary protection gaps (ProGuard/R8, symbol stripping). Supports React Native, Flutter, native Android, and native iOS. Strictly read-only. Use before a production release, before a security review, or alongside rn-app-compliance for a full pre-submission audit",
+      "description": "Read-only security audit of a mobile project against the OWASP Mobile Top 10 (2024) and mobile-specific threat patterns: insecure data storage (plain SharedPreferences/UserDefaults/AsyncStorage for PII/tokens), hardcoded secrets and API keys, debug flags left in production builds, sensitive data in logs, missing certificate pinning, excessive AndroidManifest/Info.plist permissions, and binary protection gaps (ProGuard/R8, symbol stripping). Supports React Native, Flutter, native Android (Java/Kotlin), and native iOS (Objective-C/Swift). Strictly read-only — never modifies code. Use before a production release, before a security review, or when asked to audit mobile security.",
+      "autonomy": "high",
+      "humanJudgement": "high",
+      "discipline": "mobile-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/mobile-security-scanner"
+    },
+    {
+      "name": "rn-new-arch-migrator",
+      "title": "RN New Architecture Migrator",
+      "whenToUse": "When migrating a React Native project to the New Architecture (TurboModules, Fabric renderer, Codegen) — inventories native modules and libraries for New Architecture compatibility, sets up Codegen configuration, enables the New Architecture flag, and applies approved config changes. Fetches the community compatibility table on each run. Use when enabling New Architecture on RN 0.73+, when preparing for the RN 0.76+ default enablement, or when native modules crash on New Architecture",
+      "description": "Migrates a React Native project to the New Architecture (TurboModules, Fabric renderer, Codegen) — inventories all native modules and determines their New Architecture compatibility, sets up Codegen configuration, enables the New Architecture flag, identifies modules requiring manual migration or library upgrades, and applies approved config changes. Fetches live compatibility data from the React Native New Architecture working group on each run. Use when enabling the New Architecture on RN 0.73+, when preparing for the RN 0.76+ default enablement, or when native modules crash on New Architecture.",
+      "autonomy": "medium",
+      "humanJudgement": "high",
+      "discipline": "mobile-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-new-arch-migrator"
+    },
+    {
+      "name": "rn-performance-auditor",
+      "title": "RN Performance Auditor",
+      "whenToUse": "When you want a read-only performance audit of a React Native project — bundle size signals (barrel imports, metro config, unused dependencies), JavaScript re-render patterns (missing memo/useCallback, unstable prop references), image and asset optimization opportunities, list virtualization (FlatList vs FlashList), Hermes engine configuration, and JS thread bottleneck patterns. Strictly read-only. Use when the app feels slow, before a performance sprint, or when bundle size is a concern",
+      "description": "Read-only performance audit of a React Native project — bundle size signals (barrel imports, metro config, unused dependencies), JavaScript re-render patterns (missing memo/useCallback/useMemo, unstable prop references), image and asset optimization (format, caching, dimensions), list virtualization opportunities (FlatList vs FlashList), Hermes engine configuration, and JS thread bottleneck patterns (heavy synchronous work on the main thread). Strictly read-only — never modifies code. Use when the app feels slow, before a performance sprint, or when bundle size is a concern.",
+      "autonomy": "high",
+      "humanJudgement": "medium",
+      "discipline": "mobile-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/rn-performance-auditor"
+    },
+    {
+      "name": "deep-link-auditor",
+      "title": "Deep Link Auditor",
+      "whenToUse": "When you want a read-only audit of a mobile project's deep linking setup — Universal Links (iOS apple-app-site-association), App Links (Android assetlinks.json), custom URI schemes, in-app navigation handler coverage, and security risks (open redirect, JavaScript injection via WebView, intent redirection). Supports React Native, Flutter, native Android, and native iOS. Fetches and validates assetlinks.json and AASA files live. Strictly read-only. Use before releasing a feature that handles deep links, before an App Store review, or when deep links fail to open the correct screen",
+      "description": "Read-only audit of a mobile project's deep linking setup — Universal Links (iOS apple-app-site-association), App Links (Android assetlinks.json), custom URI schemes, in-app navigation handler coverage, and security risks (open redirect via unvalidated link parameters, JavaScript injection via WebView, intent redirection). Supports React Native, Flutter, native Android (Java/Kotlin), and native iOS (Objective-C/Swift). Fetches and validates assetlinks.json and apple-app-site-association files live. Strictly read-only — never modifies code. Use before releasing a feature that handles deep links, before an App Store review, or when deep links fail to open the correct screen.",
+      "autonomy": "high",
+      "humanJudgement": "high",
+      "discipline": "mobile-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/mobile-agents-store/deep-link-auditor"
+    },
+    {
+      "name": "seo-auditor",
+      "title": "SEO Auditor",
+      "whenToUse": "When you want a read-only technical SEO audit of a web application — crawlability (robots.txt, sitemap, noindex), meta tags (title, description, canonical, hreflang, OG/Twitter), structured data (JSON-LD presence and schema-type fit), Core Web Vitals config signals, URL structure, internal linking, and security signals. Fetches the latest Google Search Central thresholds on each run. Produces a severity-ranked findings report (Critical / Important / Nice-to-have) with evidence and remediation hints. Use before a production launch, before an SEO uplift sprint, or after a major site change",
+      "description": "Read-only technical SEO audit of any web application codebase — crawlability (robots.txt, sitemap, noindex), meta tags (title, description, canonical, hreflang, OG/Twitter), structured data (JSON-LD presence and schema-type fit), Core Web Vitals config signals, URL structure, internal linking, and security signals. Fetches the latest Google Search Central thresholds on each run. Produces a severity-ranked findings report (Critical / Important / Nice-to-have) with evidence and remediation hints, but never edits code. Use when asked to \"audit SEO\", \"check our meta tags\", \"find SEO issues\", \"review our sitemap\", or before a production launch or SEO uplift sprint.",
+      "autonomy": "high",
+      "humanJudgement": "medium",
+      "discipline": "seo-geo-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/seo-geo-agents-store/seo-auditor"
+    },
+    {
+      "name": "geo-auditor",
+      "title": "GEO Auditor",
+      "whenToUse": "When you want to audit a web application's readiness to be cited by AI search engines (ChatGPT, Perplexity, Gemini, Claude.ai, Bing Copilot) — llms.txt presence and quality, AI-crawler access in robots.txt, passage structure for AI snippet candidacy, named authorship, freshness signals, citation-worthiness markers, and schema types that aid AI consumption (FAQPage, HowTo, Article). Produces a GEO Readiness Scorecard across five dimensions with a prioritized action plan. Use before an AI search optimization sprint, when adding a blog or documentation site, or when organic AI-search traffic is a goal",
+      "description": "Read-only Generative Engine Optimization (GEO) audit — assesses how well a web application is positioned to be cited, quoted, and surfaced by AI search engines (ChatGPT, Perplexity, Gemini, Claude, Bing Copilot). Checks llms.txt presence and quality, AI crawler access in robots.txt, passage structure for AI snippet candidacy, named authorship, freshness signals, citation-worthiness markers, schema types that aid AI consumption (FAQPage, HowTo, Article), and an off-site presence checklist. Fetches the latest llms.txt spec and AI-crawler directives on each run. Produces a GEO Readiness Scorecard and a prioritized action plan, but never edits code. Use when asked to \"audit GEO\", \"check AI search readiness\", \"optimize for ChatGPT/Perplexity\", \"add llms.txt\", or \"improve citation signals\".",
+      "autonomy": "high",
+      "humanJudgement": "medium",
+      "discipline": "seo-geo-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/seo-geo-agents-store/geo-auditor"
+    },
+    {
+      "name": "seo-implementer",
+      "title": "SEO Implementer",
+      "whenToUse": "When you want to implement approved SEO and GEO fixes in a web application — meta tags (title, description, canonical, hreflang, OG/Twitter), JSON-LD structured data, sitemap.xml, robots.txt (including AI-crawler directives), llms.txt, and image/font performance attributes. Framework-aware: Next.js (App Router and Pages), Nuxt, Astro, Remix, SvelteKit, plain HTML. Reads an seo-auditor or geo-auditor report as its primary input, presents a scoped implementation plan with a checkpoint, then applies changes only after explicit approval. Use after seo-auditor or geo-auditor surfaced findings to fix",
+      "description": "Implements approved SEO and GEO fixes in a web application codebase — meta tags (title, description, canonical, hreflang, OG/Twitter), JSON-LD structured data, sitemap.xml, robots.txt (including AI-crawler directives), llms.txt, and image/font performance attributes. Framework-aware: Next.js (App Router and Pages), Nuxt, Astro, Remix, SvelteKit, plain HTML. Reads an seo-auditor or geo-auditor report as its primary input, presents a scoped implementation plan with a checkpoint, then applies changes only after explicit approval. Use when asked to fix SEO issues, implement the audit findings, add structured data, create llms.txt, add meta tags, or implement GEO fixes.",
+      "autonomy": "medium",
+      "humanJudgement": "medium",
+      "discipline": "seo-geo-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/seo-geo-agents-store/seo-implementer"
+    },
+    {
+      "name": "content-seo-optimizer",
+      "title": "Content SEO Optimizer",
+      "whenToUse": "When you want per-route content-level SEO improvements — heading hierarchy (single H1, logical H2–H6), keyword placement, passage length for AI snippet candidacy (100–200 words per section), internal linking (minimum 3 contextual links per page), image alt text, and FAQ schema opportunities. Works one route at a time or across a set of routes, with a per-route checkpoint before any edits. Use after seo-implementer has applied technical fixes, or on new content pages before publish",
+      "description": "Per-route content-level SEO optimization — heading hierarchy (single H1, logical H2–H6), keyword placement (first paragraph, H2s), passage length for AI snippet candidacy (100–200 words per section), internal linking (minimum 3 contextual links per page), image alt text, and FAQ schema opportunities. Works one route at a time or across a set of routes. Edits files after a per-route checkpoint. Does not modify title tags or meta descriptions — those are managed by seo-implementer. Use when asked to \"optimize page content for SEO\", \"fix our headings\", \"structure content for AI snippets\", \"add internal links\", or \"content SEO review\". Pairs naturally after seo-auditor technical fixes are in place.",
+      "autonomy": "medium",
+      "humanJudgement": "medium",
+      "discipline": "seo-geo-agents-store",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/seo-geo-agents-store/content-seo-optimizer"
     }
   ]
 }
