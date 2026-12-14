@@ -157,6 +157,7 @@ function syncExpertAgents(dir) {
     npmPackage: pkg.name,
     installer,
     whatsNew: whatsNewSince(dir, meta, agents, whatsNewDate()),
+    inspections: syncInspections(dir, meta, agents),
     disciplines,
     agents,
   };
@@ -228,6 +229,88 @@ function whatsNewDate() {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(Date.parse(`${value}T00:00:00Z`)))
     throw new Error(`What's new "since" must be a date like 2026-12-09; got "${value}"`);
   return value;
+}
+
+// Skill inspections: reports from the skill-inspector agent, kept in docs/skill-inspections/.
+// The README there has an index table (source, verdict, version, date) plus what the verdicts and
+// sources mean. Each report keeps its markdown; the site renders it at build time.
+function syncInspections(dir, meta, agents) {
+  const folder = "docs/skill-inspections";
+  if (!existsSync(join(dir, folder))) {
+    console.warn(`  ! ${folder} not found; the Inspected skills page will be empty`);
+    return null;
+  }
+  const readme = existsSync(join(dir, folder, "README.md")) ? read(dir, folder, "README.md") : "";
+
+  // Rows of the first markdown table under a heading (or the first table at all when heading is null).
+  const tableAfter = (heading) => {
+    const part = heading ? readme.split(new RegExp(`^##\\s+${heading}\\s*$`, "mi"))[1] ?? "" : readme;
+    const lines = part.split("\n");
+    const start = lines.findIndex((l) => l.trim().startsWith("|"));
+    if (start < 0) return [];
+    const rows = [];
+    for (const l of lines.slice(start + 2)) {
+      if (!l.trim().startsWith("|")) break;
+      rows.push(l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+    }
+    return rows;
+  };
+  const linkOf = (cell) => cell.match(/\[([^\]]+)\]\(([^)]+)\)/);
+  const plain = (cell) => squash(cell.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"));
+
+  // The index table: Skill | Source | Verdict | Version inspected | Date | Report
+  const index = Object.fromEntries(
+    tableAfter(null)
+      .filter((r) => r.length >= 6 && linkOf(r[5]))
+      .map((r) => [linkOf(r[5])[2], { skillHref: linkOf(r[0])?.[2] ?? null, version: plain(r[3]), source: plain(r[1]) }]),
+  );
+  const verdicts = tableAfter("What the verdicts mean").map(([v, m]) => ({ verdict: plain(v), meaning: plain(m) }));
+  const sources = tableAfter("Sources").map(([v, m]) => ({ source: plain(v), meaning: plain(m) }));
+  // The README's opening text, up to its first table: what reports are and how to talk about them.
+  const intro = (readme.split(/^#\s.*$/m)[1] ?? "").split(/^\|/m)[0].trim();
+
+  const reports = [];
+  for (const file of readdirSync(join(dir, folder)).filter((f) => f.endsWith(".md") && f !== "README.md").sort()) {
+    const md = read(dir, folder, file);
+    const name = md.match(/^#\s+Skill Inspection\s+[—–-]\s+(.+)$/m)?.[1]?.trim();
+    const verdict = md.match(/^##\s+Verdict:\s*(.+)$/m)?.[1]?.trim();
+    const slug = file.replace(/(-skill)?-inspection\.md$/, "").replace(/\.md$/, "");
+    if (!name || !verdict || !/^[a-z0-9][a-z0-9-]{0,80}$/.test(slug)) {
+      console.warn(`  ! ${folder}/${file} doesn't look like a skill-inspector report; skipped`);
+      continue;
+    }
+    const counts = md.match(/Findings:\s*(\d+)\s*Critical,\s*(\d+)\s*High,\s*(\d+)\s*Medium,\s*(\d+)\s*Low/i);
+    const listed = index[file];
+    const source = md.match(/Source:\s*\*\*([^*]+)\*\*/)?.[1]?.trim() ?? listed?.source ?? "Unknown";
+    const fromLibrary = /^ide-expert-agents/i.test(source);
+    const agent = agents.find((a) => a.name === name);
+    reports.push({
+      slug,
+      name,
+      verdict,
+      source,
+      inspected: md.match(/Inspected\s+(\d{4}-\d{2}-\d{2})/)?.[1] ?? null,
+      version: listed?.version || null,
+      coverage: md.match(/Coverage:\s*([A-Za-z]+)/)?.[1] ?? null,
+      counts: counts ? { critical: +counts[1], high: +counts[2], medium: +counts[3], low: +counts[4] } : null,
+      shortened: /Shortened for publication/i.test(md),
+      // A report on a library skill links to it in the catalog; a third-party one to where it came from.
+      agent: fromLibrary && agent ? agent.name : null,
+      skillUrl: listed?.skillHref && /^https?:/.test(listed.skillHref) ? listed.skillHref : null,
+      reportUrl: `${meta.url}/blob/main/${folder}/${file}`,
+      markdown: md,
+    });
+  }
+
+  return {
+    folder,
+    baseUrl: `${meta.url}/blob/main/${folder}/`,
+    readmeUrl: `${meta.url}/blob/main/${folder}/README.md`,
+    intro,
+    verdicts,
+    sources,
+    reports,
+  };
 }
 
 // ---------------------------------------------------------------- ai-dlc-base
@@ -359,6 +442,8 @@ try {
     const scope = w.since ? `since ${w.since}` : "latest release";
     const prs = w.releases.map((r) => (r.pullRequest ? `#${r.pullRequest}` : r.shortCommit)).join(", ");
     console.log(`  What's new (${scope}): ${w.agents.length} skills${prs ? ` from ${prs}` : ""}`);
+    const r = expert.inspections?.reports ?? [];
+    console.log(`  Inspected skills: ${r.length ? r.map((x) => `${x.name} (${x.verdict})`).join(", ") : "none"}`);
   }
   console.log(
     `ai-dlc-base @ ${framework.commit}: ${framework.agents.length} agents, ${framework.skills.length} skills, ` +

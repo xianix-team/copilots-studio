@@ -197,3 +197,26 @@ export const totals = {
   frameworkSkills: framework.skills.length,
   activities: framework.phases.reduce((n, p) => n + p.activities.length, 0),
 };
+
+/** Skill inspection reports from ide-expert-agents' docs/skill-inspections, newest first. */
+export const inspections = expert.inspections
+  ? {
+      ...expert.inspections,
+      reports: [...expert.inspections.reports].sort((a, b) => (b.inspected ?? "").localeCompare(a.inspected ?? "")),
+    }
+  : null;
+export type Inspection = NonNullable<typeof inspections>["reports"][number];
+
+/** The report on a library agent, if there is one. */
+export const inspectionFor = (agentName: string) => inspections?.reports.find((r) => r.agent === agentName) ?? null;
+
+/** A verdict's tone, for its colour. The verdict's own words are always shown too. */
+export function verdictTone(verdict: string) {
+  const v = verdict.toLowerCase();
+  if (v.startsWith("do not")) return "stop";
+  if (v.startsWith("fix")) return "fix";
+  if (v.startsWith("inconclusive")) return "unknown";
+  if (v.startsWith("usable")) return "care";
+  if (v.startsWith("healthy")) return "healthy";
+  return "unknown";
+}

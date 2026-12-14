@@ -1,0 +1,440 @@
+---
+import Base from "../../layouts/Base.astro";
+import Verdict from "../../components/Verdict.astro";
+import FindingCounts from "../../components/FindingCounts.astro";
+import { TOOLS, agentByName, formatDate, inspections } from "../../lib/catalog";
+import { renderReport } from "../../lib/markdown";
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const reports = inspections?.reports ?? [];
+
+// The folder README's opening: its first paragraph introduces the reports, the rest is how to read them.
+const paragraphs = (inspections?.intro ?? "").split(/\n\s*\n/).filter((p) => p.trim());
+const render = (md: string) => (inspections ? renderReport(md, inspections.baseUrl).html : "");
+const lede = render(paragraphs[0] ?? "");
+const caution = render(paragraphs.slice(1).join("\n\n"));
+const inspector = agentByName("skill-inspector");
+---
+
+<Base
+  title="Inspected skills"
+  current="inspected"
+  description="Inspection reports on AI skills: what each one does, what it can reach, and what to watch for before you use it."
+>
+  <section class="intro">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <p class="lib inspected">Inspected skills</p>
+        <h1>Read the inspection before you use a skill</h1>
+        {lede && <div class="lede prose-inline" set:html={lede} />}
+      </div>
+      {
+        caution && (
+          <aside class="caution" aria-labelledby="caution-title">
+            <h2 id="caution-title">How to read a report</h2>
+            <div class="prose-inline" set:html={caution} />
+          </aside>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="reports-title">
+    <div class="wrap">
+      <div class="list-head">
+        <h2 id="reports-title">{reports.length} {reports.length === 1 ? "report" : "reports"}</h2>
+        <p class="muted">Newest first.</p>
+      </div>
+
+      {
+        reports.length === 0 ? (
+          <p class="lede">No inspection reports yet.</p>
+        ) : (
+          <ul class="reports">
+            {reports.map((r) => (
+              <li class="report">
+                <div class="report-main">
+                  <h3>
+                    <a href={`${base}inspected-skills/${r.slug}/`}>{r.name}</a>
+                  </h3>
+                  <p class="source">
+                    {r.agent ? (
+                      <>
+                        From this library: <a href={`${base}expert-agents/#${r.agent}`}>{agentByName(r.agent).title}</a>
+                      </>
+                    ) : (
+                      <>
+                        {r.source}
+                        {r.skillUrl && (
+                          <>
+                            : <a href={r.skillUrl}>{r.skillUrl.replace(/^https?:\/\//, "")}</a>
+                          </>
+                        )}
+                      </>
+                    )}
+                  </p>
+                  {r.shortened && <p class="note">Shortened for publication: technical details of some security findings are left out.</p>}
+                </div>
+                <div class="report-verdict">
+                  <Verdict verdict={r.verdict} />
+                  <FindingCounts counts={r.counts} />
+                </div>
+                <dl class="report-meta">
+                  <div>
+                    <dt>Version inspected</dt>
+                    <dd>{r.version ?? "Not stated"}</dd>
+                  </div>
+                  <div>
+                    <dt>Inspected</dt>
+                    <dd>{r.inspected ? formatDate(r.inspected) : "Not stated"}</dd>
+                  </div>
+                  {r.coverage && (
+                    <div>
+                      <dt>Coverage</dt>
+                      <dd>{r.coverage}</dd>
+                    </div>
+                  )}
+                </dl>
+                <a class="button ghost read" href={`${base}inspected-skills/${r.slug}/`}>
+                  Read the report
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    inspections && (inspections.verdicts.length > 0 || inspections.sources.length > 0) && (
+      <section class="section legends" aria-label="What verdicts and sources mean">
+        <div class="wrap legend-grid">
+          {inspections.verdicts.length > 0 && (
+            <div>
+              <h2>What the verdicts mean</h2>
+              <dl class="legend">
+                {inspections.verdicts.map((v) => (
+                  <div>
+                    <dt>
+                      <Verdict verdict={v.verdict} />
+                    </dt>
+                    <dd>{v.meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+          {inspections.sources.length > 0 && (
+            <div>
+              <h2>Where a skill comes from</h2>
+              <dl class="legend">
+                {inspections.sources.map((s) => (
+                  <div>
+                    <dt class="source-name">{s.source}</dt>
+                    <dd>{s.meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p class="muted small">The source says where a skill comes from, not whether it’s safe. Check the verdict too.</p>
+            </div>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    inspector && (
+      <section class="section inspect-yourself" aria-labelledby="yourself-title">
+        <div class="wrap yourself-grid">
+          <div>
+            <h2 id="yourself-title">Inspect a skill yourself</h2>
+            <p class="lede">
+              Found a skill that isn’t here, or a different version? Run {inspector.title} on it before you install it.
+            </p>
+          </div>
+          <div class="yourself-steps">
+            <p>In Claude Code:</p>
+            <div class="try">
+              <pre class="snippet"><code id="inspector-cmd">{TOOLS[0].command(inspector.name)}</code></pre>
+              <button type="button" class="copy-button" data-copy data-copy-from="inspector-cmd">
+                Copy
+              </button>
+            </div>
+            <p class="muted">
+              <a href={`${base}expert-agents/#${inspector.name}`}>See it in the catalog</a> for Cursor and GitHub Copilot. To
+              share a report here, follow <a href={inspections!.readmeUrl}>Adding a report</a>.
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .intro {
+    padding-block: clamp(3rem, 7vw, 5rem);
+    background: var(--paper-sunk);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: end;
+  }
+
+  @media (max-width: 60rem) {
+    .intro-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .intro-copy {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .intro h1 {
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+  }
+
+  .lib.inspected {
+    color: var(--pine);
+  }
+
+  .caution {
+    display: grid;
+    gap: 0.75rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 6px solid var(--pine);
+    font-size: 0.9375rem;
+  }
+
+  .caution h2 {
+    font-size: var(--step-1);
+  }
+
+  .prose-inline :global(p + p) {
+    margin-top: 0.75rem;
+  }
+
+  .prose-inline :global(code) {
+    font-size: 0.875em;
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    background: var(--paper-sunk);
+  }
+
+  .caution .prose-inline :global(strong) {
+    color: var(--pine);
+  }
+
+  .list-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .list-head h2 {
+    font-size: var(--step-2);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  .small {
+    font-size: var(--step--1);
+    margin-top: 1rem;
+  }
+
+  .reports {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .report {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.1fr) minmax(0, 1fr) auto;
+    gap: 1rem 2rem;
+    align-items: center;
+    padding: 1.5rem clamp(1.25rem, 3vw, 2rem);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-m);
+    background: var(--surface);
+  }
+
+  @media (max-width: 64rem) {
+    .report {
+      grid-template-columns: 1fr 1fr;
+    }
+    .report-main {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .report {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .report-main {
+    display: grid;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+
+  .report h3 {
+    font-size: var(--step-2);
+    overflow-wrap: anywhere;
+  }
+
+  .report h3 a {
+    text-decoration: none;
+  }
+
+  .report h3 a:hover {
+    text-decoration: underline;
+  }
+
+  .source {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .source a {
+    color: var(--pine);
+  }
+
+  .note {
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .report-verdict {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+
+  .report-meta {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.3rem 0.75rem;
+    margin: 0;
+    font-size: var(--step--1);
+  }
+
+  .report-meta div {
+    display: contents;
+  }
+
+  .report-meta dt {
+    color: var(--muted);
+  }
+
+  .report-meta dd {
+    margin: 0;
+    color: var(--pine);
+    font-weight: 500;
+  }
+
+  .read {
+    white-space: nowrap;
+  }
+
+  .legends {
+    background: var(--surface);
+  }
+
+  .legend-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  @media (max-width: 52rem) {
+    .legend-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .legend-grid h2 {
+    font-size: var(--step-2);
+    margin-bottom: 1.25rem;
+  }
+
+  .legend {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .legend div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.9375rem;
+  }
+
+  .legend dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .source-name {
+    font-weight: 600;
+    color: var(--pine);
+  }
+
+  .yourself-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (max-width: 52rem) {
+    .yourself-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .yourself-grid h2 {
+    margin-bottom: 1rem;
+  }
+
+  .yourself-steps {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .try {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+  }
+
+  .try pre {
+    width: 100%;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>

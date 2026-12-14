@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Ratings from "../components/Ratings.astro";
+import InspectedLink from "../components/InspectedLink.astro";
 import { LEVELS, RATINGS, TOOLS, disciplines, expert, isNew, levelName, totals } from "../lib/catalog";
 import { INSTALL_TOOLS, SCRIPT_FILENAME } from "../lib/install-script";
 
@@ -265,6 +266,7 @@ docker run -d -p 3000:3000 --name ide-expert-agents ide-expert-agents-mcp`;
                         <Ratings autonomy={a.autonomy} judgement={a.humanJudgement} />
                       </div>
                       <p class="when">{a.whenToUse}</p>
+                      <InspectedLink agent={a.name} />
                       <details>
                         <summary>What it does</summary>
                         <p>{a.description}</p>

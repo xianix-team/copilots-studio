@@ -14,6 +14,7 @@ The site features 99x's two AI copilot libraries for product engineering teams:
 | `/` | A search box that matches a task to agents and skills from both libraries, how the libraries fit the delivery loop, and how to start |
 | `/expert-agents/` | Every agent with its autonomy and human-judgement ratings, a map of agents by those two ratings, search and filters, the command for your tool, setup snippets, and a skill cart that downloads an install script |
 | `/whats-new/` | The skills added in the latest release of ide-expert-agents: what each does, when to use it, its ratings and how to try it, plus an announcement to copy into an email or Teams post |
+| `/inspected-skills/` | Inspection reports from ide-expert-agents' `docs/skill-inspections`: each skill's verdict, finding counts, source, version and date, with a page per report that shows the full report |
 | `/delivery-framework/` | The delivery loop, agent suite, founding objective, every skill by classification, incremental adoption and entry points |
 
 ## Develop
@@ -72,6 +73,16 @@ Each skill's text comes from its `description` and its "when to use" in `catalog
 Those skills also get a "New" badge in the catalog, and the home page links to the page.
 
 To announce: set the date, sync, commit and push, wait for the deploy, then open the page and use **Copy announcement**.
+
+## Inspected skills
+
+`/inspected-skills/` lists the reports in ide-expert-agents' `docs/skill-inspections` folder, and `/inspected-skills/<skill>/` shows each report in full, with a contents list and severity labels on each finding. Skills in the catalog and on What's new that have a report get an **Inspected: <verdict>** link to it.
+
+`npm run sync` reads the reports into `inspections` in `src/data/expert-agents.json`. It takes each report's verdict, source, date, coverage and finding counts from the report itself, and the version and skill link from the index table in the folder's `README.md`. The intro, the verdict guide and the sources table on the page also come from that README. To publish a new report, add it to the folder as `docs/skill-inspections/<skill>-skill-inspection.md`, list it in the README index, then run `npm run sync`.
+
+The reports are rendered from Markdown at build time with [marked](https://marked.js.org). Raw HTML in a report is shown as text, and only `http`, `https`, `mailto` and `#` links become links, so a report can't add markup or scripts to the site.
+
+Following the folder's own guidance, the site calls these *inspected* skills, with their verdict and version. It never calls them verified, approved or safe.
 
 ## Skill cart
 

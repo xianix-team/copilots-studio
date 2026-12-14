@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Ratings from "../components/Ratings.astro";
+import InspectedLink from "../components/InspectedLink.astro";
 import {
   RATINGS,
   TOOLS,
@@ -188,6 +189,7 @@ const announcement =
                       <div class="new-side">
                         <h4>How much it does on its own</h4>
                         <Ratings autonomy={s.autonomy} judgement={s.humanJudgement} />
+                        <InspectedLink agent={s.name} />
                         <dl class="levels">
                           {s.autonomy && (
                             <div>

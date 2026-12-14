@@ -1,0 +1,456 @@
+---
+import Base from "../../layouts/Base.astro";
+import Verdict from "../../components/Verdict.astro";
+import FindingCounts from "../../components/FindingCounts.astro";
+import { TOOLS, agentByName, formatDate, inspections, type Inspection } from "../../lib/catalog";
+import { renderReport } from "../../lib/markdown";
+
+export function getStaticPaths() {
+  return (inspections?.reports ?? []).map((report) => ({ params: { slug: report.slug }, props: { report } }));
+}
+
+const { report } = Astro.props as { report: Inspection };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+const { html, toc } = renderReport(report.markdown, inspections!.baseUrl);
+const agent = report.agent ? agentByName(report.agent) : null;
+const total = report.counts ? report.counts.critical + report.counts.high + report.counts.medium + report.counts.low : null;
+---
+
+<Base
+  title={`${report.name}: inspection report`}
+  current="inspected"
+  description={`Inspection report on ${report.name}. Verdict: ${report.verdict}.`}
+>
+  <section class="report-head">
+    <div class="wrap">
+      <p class="crumb"><a href={`${base}inspected-skills/`}>Inspected skills</a></p>
+      <div class="head-grid">
+        <div class="head-copy">
+          <h1>{report.name}</h1>
+          <div class="verdict-row">
+            <Verdict verdict={report.verdict} size="l" />
+            <FindingCounts counts={report.counts} />
+          </div>
+          <dl class="meta">
+            <div>
+              <dt>Source</dt>
+              <dd>
+                {report.source}
+                {report.skillUrl && !agent && (
+                  <>
+                    , <a href={report.skillUrl}>{report.skillUrl.replace(/^https?:\/\//, "")}</a>
+                  </>
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>Version inspected</dt>
+              <dd>{report.version ?? "Not stated"}</dd>
+            </div>
+            <div>
+              <dt>Inspected</dt>
+              <dd>{report.inspected ? formatDate(report.inspected) : "Not stated"}</dd>
+            </div>
+            {report.coverage && (
+              <div>
+                <dt>Coverage</dt>
+                <dd>{report.coverage}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        <aside class="head-side">
+          <p class="caution">
+            <strong>An inspection isn’t an approval.</strong> Nothing was run, so this can’t show how the skill behaves in use, and it
+            covers only the version listed. If yours is different, inspect it again.
+          </p>
+          {
+            agent && (
+              <div class="try-it">
+                <p>
+                  This skill is in the library as <a href={`${base}expert-agents/#${agent.name}`}>{agent.title}</a>. In Claude Code:
+                </p>
+                <div class="try">
+                  <code id="try-cmd">{TOOLS[0].command(agent.name)}</code>
+                  <button type="button" class="copy-button" data-copy data-copy-from="try-cmd">
+                    Copy
+                  </button>
+                </div>
+              </div>
+            )
+          }
+          <p class="github">
+            <a href={report.reportUrl}>Read this report on GitHub</a>
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap report-layout">
+    <nav class="toc" aria-label="In this report">
+      <p class="toc-title">In this report</p>
+      <ol>
+        {
+          toc.map((t) => (
+            <li>
+              <a href={`#${t.id}`}>{t.text}</a>
+            </li>
+          ))
+        }
+      </ol>
+      {total !== null && <p class="toc-note">{total} findings in all</p>}
+    </nav>
+
+    <article class="prose">
+      <Fragment set:html={html} />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .report-head {
+    padding-block: clamp(2rem, 5vw, 3.5rem) clamp(2rem, 5vw, 3rem);
+    background: var(--paper-sunk);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .crumb {
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
+  }
+
+  .crumb a {
+    color: var(--muted);
+  }
+
+  .head-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  @media (max-width: 56rem) {
+    .head-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .head-copy {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .head-copy h1 {
+    font-size: clamp(2.25rem, 1.4rem + 3.5vw, 3.75rem);
+    overflow-wrap: anywhere;
+  }
+
+  .verdict-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+
+  .meta dt {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .meta dd {
+    margin: 0;
+    color: var(--pine);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .head-side {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius-m);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    font-size: 0.9375rem;
+    min-width: 0;
+  }
+
+  .caution strong {
+    color: var(--pine);
+  }
+
+  .try-it {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .try {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .try code {
+    padding: 0.25rem 0.55rem;
+    border-radius: 4px;
+    background: var(--paper-sunk);
+    color: var(--pine);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+
+  .github a {
+    color: var(--muted);
+  }
+
+  .report-layout {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+    padding-block: clamp(2.5rem, 6vw, 4rem) clamp(4rem, 8vw, 6rem);
+  }
+
+  @media (max-width: 60rem) {
+    .report-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .toc {
+    position: sticky;
+    top: 5.5rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 60rem) {
+    .toc {
+      position: static;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-m);
+      background: var(--surface);
+    }
+  }
+
+  .toc-title {
+    font-weight: 600;
+    color: var(--pine);
+    margin-bottom: 0.5rem;
+  }
+
+  .toc ol {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .toc a:hover {
+    color: var(--pine);
+    text-decoration: underline;
+  }
+
+  .toc-note {
+    margin-top: 1rem;
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  /* The rendered report. Its markup comes from markdown, so styles reach it with :global. */
+  .prose {
+    min-width: 0;
+    max-width: 52rem;
+  }
+
+  .prose :global(.meta-line) {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 1.5rem;
+  }
+
+  .prose :global(h2) {
+    font-size: var(--step-2);
+    margin: 3rem 0 1rem;
+    padding-top: 0.5rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .prose :global(h2:first-of-type) {
+    margin-top: 1.5rem;
+  }
+
+  .prose :global(h3) {
+    font-size: var(--step-1);
+    margin: 2rem 0 0.75rem;
+    scroll-margin-top: 5.5rem;
+  }
+
+  .prose :global(h3.finding) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .prose :global(.finding-n) {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .prose :global(.sev) {
+    display: inline-block;
+    padding: 0.05rem 0.55rem;
+    border-radius: 4px;
+    font-family: var(--body);
+    font-size: var(--step--1);
+    font-weight: 600;
+    transform: translateY(-0.15em);
+  }
+
+  .prose :global(.sev-critical) {
+    background: #fde7e4;
+    color: #a21d12;
+  }
+  .prose :global(.sev-high) {
+    background: #fdebd9;
+    color: #9a3a00;
+  }
+  .prose :global(.sev-medium) {
+    background: #fbf1c7;
+    color: #6f5200;
+  }
+  .prose :global(.sev-low) {
+    background: #e3e8ee;
+    color: var(--pine);
+  }
+
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 1rem;
+    max-width: var(--measure);
+  }
+
+  .prose :global(ul),
+  .prose :global(ol) {
+    padding-left: 1.35rem;
+  }
+
+  .prose :global(li + li) {
+    margin-top: 0.35rem;
+  }
+
+  .prose :global(strong) {
+    color: var(--pine);
+  }
+
+  .prose :global(blockquote) {
+    margin: 0 0 1.25rem;
+    padding: 0.85rem 1.1rem;
+    border-left: 4px solid #9a3a00;
+    background: #fdebd9;
+    border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  }
+
+  .prose :global(blockquote p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .prose :global(code) {
+    font-size: 0.85em;
+    padding: 0.05rem 0.3rem;
+    border-radius: 3px;
+    background: var(--paper-sunk);
+    color: var(--pine);
+    overflow-wrap: anywhere;
+  }
+
+  .prose :global(pre) {
+    margin: 0 0 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-s);
+    background: var(--pine);
+    color: var(--on-pine);
+    overflow-x: auto;
+  }
+
+  .prose :global(pre code) {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  .prose :global(.table-scroll) {
+    margin: 0 0 1.5rem;
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+  }
+
+  .prose :global(.table-scroll:focus-visible) {
+    outline: 3px solid var(--agents);
+    outline-offset: 2px;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 0.6rem 0.85rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+    min-width: 7rem;
+  }
+
+  .prose :global(th) {
+    background: var(--paper-sunk);
+    color: var(--pine);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .prose :global(tr:last-child td) {
+    border-bottom: 0;
+  }
+
+  .prose :global(td:first-child) {
+    min-width: 9rem;
+  }
+
+  .prose :global(a) {
+    color: var(--agents);
+  }
+</style>
