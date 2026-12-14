@@ -1,13 +1,13 @@
 {
   "repo": "xianix-team/ide-expert-agents",
   "url": "https://github.com/xianix-team/ide-expert-agents",
-  "commit": "0bce02b",
-  "date": "2026-12-11",
+  "commit": "be80dbf",
+  "date": "2026-12-14",
   "npmPackage": "@99x-ai-dlc/ide-expert-agents-mcp",
   "installer": {
     "path": "scripts/install-skills.sh",
-    "commit": "0bce02beb627ed3c57f509f6cd0b1b0f772e5783",
-    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/0bce02beb627ed3c57f509f6cd0b1b0f772e5783/scripts/install-skills.sh",
+    "commit": "be80dbfacbbf6693c08a31ab5dc2e770dd0c947e",
+    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/be80dbfacbbf6693c08a31ab5dc2e770dd0c947e/scripts/install-skills.sh",
     "sha256": "fb290a35aaf761aecbe1922fa36a54c29bdef0dee83baadda1594ddc4cbcc022"
   },
   "whatsNew": {
@@ -862,8 +862,8 @@
     {
       "name": "skill-inspector",
       "title": "Skill Inspector",
-      "whenToUse": "Before installing, adopting, or publishing an AI skill or agent, or when someone asks what one does or connects to — explains it in plain language, then checks security, privacy, every endpoint and external system it can interact with, tools and permissions, reliability, transparency, efficiency, usability, and maintenance. Produces a report with a verdict, an endpoint register, data flows, evidence, and prioritised fixes. Read-only; never runs the skill or contacts its endpoints. For an application built with agents, use agentic-ai-reviewer",
-      "description": "Health check for one AI skill or agent definition (SKILL.md, agent.md, or similar) — explains in plain language what it does, then checks its security, privacy, every endpoint and external system it can interact with, its tools and permissions, reliability, transparency, efficiency, usability, and maintenance, and writes a report with a verdict, evidence, and prioritised fixes. Read-only; it never runs the inspected skill or contacts its endpoints. Use when asked to \"inspect this skill\", \"is this skill safe to install\", \"what does this agent do\", \"what does this skill connect to\", or before adopting or publishing a skill. For auditing an application built with agents, use agentic-ai-reviewer instead.",
+      "whenToUse": "Before installing, adopting, or publishing an AI skill or agent, or when someone asks what one does or connects to — takes a local copy, a GitHub or other Git repository, or a link to a skill file, explains it in plain language, then checks security, privacy, every endpoint and external system it can interact with, tools and permissions, reliability, transparency, efficiency, usability, and maintenance. Produces a report with a verdict, an endpoint register, data flows, evidence, and prioritised fixes, and says whether the skill comes from ide-expert-agents or a third party. Read-only; never runs the skill or contacts its endpoints, and downloads a remote skill only to a temporary folder. For an application built with agents, use agentic-ai-reviewer",
+      "description": "Health check for one AI skill or agent definition (SKILL.md, agent.md, or similar), from a local copy, a GitHub or other Git repository, or a link to a skill file — explains in plain language what it does, then checks its security, privacy, every endpoint and external system it can interact with, its tools and permissions, reliability, transparency, efficiency, usability, and maintenance, and writes a report with a verdict, evidence, prioritised fixes, and whether the skill comes from ide-expert-agents or a third party. Read-only; it never runs the inspected skill or contacts its endpoints, and downloads a remote skill only to a temporary folder. Use when asked to \"inspect this skill\", \"is this skill safe to install\", \"check this GitHub skill\", \"what does this agent do\", \"what does this skill connect to\", or before adopting or publishing a skill. For auditing an application built with agents, use agentic-ai-reviewer instead.",
       "autonomy": "high",
       "humanJudgement": "medium",
       "discipline": "skill-engineering-agents-store",
