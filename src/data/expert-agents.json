@@ -1,36 +1,34 @@
 {
   "repo": "xianix-team/ide-expert-agents",
   "url": "https://github.com/xianix-team/ide-expert-agents",
-  "commit": "6be964c",
-  "date": "2026-12-14",
+  "commit": "afdfbd0",
+  "date": "2026-12-15",
   "npmPackage": "@99x-ai-dlc/ide-expert-agents-mcp",
   "installer": {
     "path": "scripts/install-skills.sh",
-    "commit": "6be964cd43062230df785aeec7120dc64e8451c6",
-    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/6be964cd43062230df785aeec7120dc64e8451c6/scripts/install-skills.sh",
+    "commit": "afdfbd0c80027de21b6ccabd56eabcca30b6ca07",
+    "url": "https://raw.githubusercontent.com/xianix-team/ide-expert-agents/afdfbd0c80027de21b6ccabd56eabcca30b6ca07/scripts/install-skills.sh",
     "sha256": "fb290a35aaf761aecbe1922fa36a54c29bdef0dee83baadda1594ddc4cbcc022"
   },
   "whatsNew": {
     "since": null,
-    "newest": "2026-12-11",
-    "oldest": "2026-12-11",
+    "newest": "2026-12-15",
+    "oldest": "2026-12-15",
     "releases": [
       {
-        "commit": "0bce02beb627ed3c57f509f6cd0b1b0f772e5783",
-        "shortCommit": "0bce02b",
-        "date": "2026-12-11",
-        "title": "Add skill-inspector and skill-localizer agents in skill-engineering-agents-store",
-        "pullRequest": 68,
-        "url": "https://github.com/xianix-team/ide-expert-agents/pull/68",
+        "commit": "afdfbd0c80027de21b6ccabd56eabcca30b6ca07",
+        "shortCommit": "afdfbd0",
+        "date": "2026-12-15",
+        "title": "Add new ui-copy-consistency-audit to ux-agents-store",
+        "pullRequest": 60,
+        "url": "https://github.com/xianix-team/ide-expert-agents/pull/60",
         "agents": [
-          "skill-inspector",
-          "skill-localizer"
+          "ui-copy-consistency-audit"
         ]
       }
     ],
     "agents": [
-      "skill-inspector",
-      "skill-localizer"
+      "ui-copy-consistency-audit"
     ]
   },
   "inspections": {
@@ -209,8 +207,8 @@
     },
     {
       "id": "ux-agents-store",
-      "description": "UX design and research — persona/journey/service-blueprint/competitive-analysis/prototype generation, design-consistency auditing, design-concept generation, interaction-design review, and design-rationale documentation",
-      "count": 9
+      "description": "UX design and research — persona/journey/service-blueprint/competitive-analysis/prototype generation, design-consistency and UI-copy-consistency auditing, design-concept generation, interaction-design review, and design-rationale documentation",
+      "count": 10
     },
     {
       "id": "pre-sales-agents-store",
@@ -687,6 +685,17 @@
       "discipline": "ux-agents-store",
       "folder": "ux-agents-store/design-consistency-audit",
       "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/design-consistency-audit"
+    },
+    {
+      "name": "ui-copy-consistency-audit",
+      "title": "UI Copy Consistency Audit",
+      "whenToUse": "Auditing a product's user-facing text against one agreed casing rule and its own i18n files — casing, terminology, punctuation, hardcoded strings, missing and unused translation keys, and optional locale drift — with a gated fix mode",
+      "description": "Audits a product's user-facing text (UI copy) for consistency — capitalisation against one agreed casing rule, terminology, punctuation and format, hardcoded strings that bypass i18n, translation keys missing from or unused in the base locale file, and optionally key drift in other locales. Covers words, not visuals (use design-consistency-audit for tokens, colour, and spacing). Two modes — detect (default, writes only the report) and fix (gated, edits the base locale file and code strings for accepted findings only). Use when asked to \"check UI text consistency\", \"audit capitalisation / sentence case / title case\", \"find unused or missing translation keys\", \"find hardcoded strings\", or \"fix the copy findings\".",
+      "autonomy": "high",
+      "humanJudgement": "medium",
+      "discipline": "ux-agents-store",
+      "folder": "ux-agents-store/ui-copy-consistency-audit",
+      "source": "https://github.com/xianix-team/ide-expert-agents/tree/main/ux-agents-store/ui-copy-consistency-audit"
     },
     {
       "name": "design-concept-lab",
